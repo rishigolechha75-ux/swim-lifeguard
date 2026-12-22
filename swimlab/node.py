@@ -205,6 +205,15 @@ class SwimNode:
         """An ``alive`` claim about ourselves, used to announce a join."""
         return Update(State.ALIVE, self.name, self.incarnation, self.name, self.addr)
 
+    def full_state(self) -> List[Update]:
+        """Alive/suspect claims for every live member, ourselves included (join reply)."""
+        out = [self.join_update()]
+        for m in self.members.values():
+            if m.state != State.DEAD:
+                # sent as alive: a newcomer ignores suspicions about unknown members
+                out.append(Update(State.ALIVE, m.name, m.incarnation, self.name, m.addr))
+        return out
+
     def announce(self) -> None:
         """Queue our own alive message (used after joining)."""
         self._queue(self.join_update())
@@ -323,6 +332,8 @@ class SwimNode:
             acts.append(self._send(pkt.target, Packet(Kind.PING, self.name, seq, pkt.target)))
             acts.append(SetTimer(self.cfg.probe_timeout * self.cfg.nack_fraction,
                                  ("relay_timeout", seq)))
+        elif pkt.kind == Kind.JOIN:
+            acts.append(Send(pkt.sender, Packet(Kind.GOSSIP, self.name, updates=self.full_state())))
         elif pkt.kind == Kind.NACK:
             p = self._probe
             if p is not None and p.seq == pkt.seq:

@@ -43,6 +43,7 @@ class Kind(str, Enum):
     NACK = "nack"
     GOSSIP = "gossip"
     HEARTBEAT = "heartbeat"  # used only by the all-to-all baseline
+    JOIN = "join"            # newcomer asks a seed for the full member list
 
 
 @dataclass
