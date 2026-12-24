@@ -12,7 +12,9 @@ Definitions (following the Lifeguard paper's evaluation):
   counts distinct victim-incidents (first declaration of a victim that every
   observer currently considers alive). Both are split by whether the victim was
   a healthy node or one of the deliberately slowed nodes.
-  ``fp_events_at_healthy`` keeps only declarations where neither side was slow.
+  ``fp_events_at_healthy`` keeps only declarations where neither side was slow;
+  ``fp_events_missed_refute`` those where the victim had already refuted that very
+  suspicion, but the observer had not heard the refutation.
 * **stale views**: (survivor, running member) pairs where the survivor still
   holds the member dead when the run ends, i.e. damage that was never repaired.
 """
@@ -58,6 +60,7 @@ class RunMetrics:
     fp_events_healthy: int = 0
     fp_events_slow: int = 0
     fp_events_at_healthy: int = 0
+    fp_events_missed_refute: int = 0
     stale_views: int = 0
     fp_episodes_healthy: int = 0
     fp_episodes_slow: int = 0
@@ -116,6 +119,7 @@ def analyze(sim: Simulator, start: float, end: float,
                     m.fp_events_slow += 1
                 else:
                     m.fp_events_healthy += 1
+                    m.fp_events_missed_refute += o.refuted
                     if o.observer not in slow:
                         m.fp_events_at_healthy += 1
             dead_by[o.member].add(o.observer)

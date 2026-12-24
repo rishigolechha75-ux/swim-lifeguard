@@ -1,6 +1,6 @@
 """Run every experiment in the README and write reports/*.json.
 
-    python scripts/run_experiments.py            # default size (about 10 min on 8 cores)
+    python scripts/run_experiments.py            # full size, a few minutes on 10 cores
     python scripts/run_experiments.py --quick    # smoke test (fewer seeds, shorter runs)
 
 Experiments
@@ -12,6 +12,13 @@ slow        n=64 with 4 slow-receiver nodes (inbound delay uniform(0.5D, 1.5D))
             positives about healthy nodes, plus crash detection latency, for
             SWIM, each Lifeguard component alone, full Lifeguard and heartbeats.
 loss        n=64, packet loss in {0, 5, 10, 20}%, 2 crashes per run.
+push_pull   n=64, no crashes, 20% loss or slow nodes for the first part of the
+            run and a clean network for the last 120 s: how many wrong "dead"
+            views survive, with and without anti-entropy.
+
+Heartbeats run twice: with a 5 s timeout, and with a 9 s timeout that puts their
+detection latency close to SWIM's at n=64, so false positives can be compared at
+equal speed.
 """
 from __future__ import annotations
 
@@ -40,16 +47,21 @@ VARIANTS = {
     "swim+dynamic": Config.swim(dynamic_suspicion=True),
     "swim+buddy": Config.swim(buddy=True),
     "lifeguard": Config.lifeguard(),
-    "heartbeat": None,
+    "swim+pushpull": Config.swim(push_pull_interval=30.0),
+    "lifeguard+pushpull": Config.lifeguard(push_pull_interval=30.0),
 }
-HB = HeartbeatConfig(interval=1.0, timeout=5.0)
+HEARTBEATS = {
+    "heartbeat-5s": HeartbeatConfig(interval=1.0, timeout=5.0),
+    "heartbeat-9s": HeartbeatConfig(interval=1.0, timeout=9.0),
+}
+ABLATION = ("swim", "swim+lhm", "swim+dynamic", "swim+buddy", "lifeguard")
 
 
 def run_one(job: dict) -> dict:
     """One simulated cluster run; returns raw metrics plus the job description."""
     variant, n, seed = job["variant"], job["n"], job["seed"]
-    proto = "heartbeat" if variant == "heartbeat" else "swim"
-    sim = build_cluster(n, proto, cfg=VARIANTS[variant], hb=HB,
+    proto = "heartbeat" if variant in HEARTBEATS else "swim"
+    sim = build_cluster(n, proto, cfg=VARIANTS.get(variant), hb=HEARTBEATS.get(variant),
                         net=NetConfig(loss=job["loss"]), seed=seed)
     rng = random.Random(10_000 + seed)  # same faults for every variant at a seed
     names = sorted(sim.nodes)
@@ -59,6 +71,11 @@ def run_one(job: dict) -> dict:
     healthy = [x for x in names if x not in slow]
     crashes = rng.sample(healthy, job["crashes"])
     dur, warm = job["duration"], job["warmup"]
+    if job.get("heal_at"):
+        def heal(s):
+            s.net = NetConfig()
+            s.slow.clear()
+        sim.at(job["heal_at"], heal)
     for i, c in enumerate(crashes):
         sim.crash(c, warm + (dur - warm - 60) * (i + 0.5) / job["crashes"])
     t0 = time.time()
@@ -81,13 +98,20 @@ def _p95(xs):
     return xs[min(len(xs) - 1, int(round(0.95 * (len(xs) - 1))))]
 
 
+def bootstrap_ci(xs, reps=10_000, seed=0):
+    """95% percentile bootstrap interval for the mean of per-run values."""
+    r = random.Random(seed)
+    means = sorted(sum(r.choices(xs, k=len(xs))) / len(xs) for _ in range(reps))
+    return [means[int(0.025 * reps)], means[int(0.975 * reps) - 1]]
+
+
 def summarize(rows, keys):
     """Group raw rows by ``keys`` and aggregate across seeds."""
     groups = {}
     for r in rows:
         groups.setdefault(tuple(r[k] for k in keys), []).append(r)
     out = []
-    for k, rs in sorted(groups.items(), key=lambda kv: tuple(str(x) for x in kv[0])):
+    for k, rs in sorted(groups.items(), key=lambda kv: kv[0]):
         first = [x for r in rs for x in r["first_detect"]]
         full = [x for r in rs for x in r["full_detect"]]
         window_h = sum(r["duration"] - r["warmup"] for r in rs) / 3600.0
@@ -95,6 +119,7 @@ def summarize(rows, keys):
             **dict(zip(keys, k)),
             "runs": len(rs),
             "crashes": sum(r["crashes"] for r in rs),
+            "already_dead": sum(r["already_dead"] for r in rs),
             "undetected": sum(r["undetected"] for r in rs),
             "first_detect_median_s": _median(first),
             "first_detect_p95_s": _p95(first),
@@ -102,7 +127,12 @@ def summarize(rows, keys):
             "full_detect_p95_s": _p95(full),
             "fp_events_healthy": sum(r["fp_events_healthy"] for r in rs),
             "fp_episodes_healthy": sum(r["fp_episodes_healthy"] for r in rs),
-            "fp_episodes_healthy_per_hour": sum(r["fp_episodes_healthy"] for r in rs) / window_h,
+            "fp_episodes_healthy_per_run": statistics.mean(r["fp_episodes_healthy"] for r in rs),
+            "fp_episodes_healthy_per_run_ci95": bootstrap_ci([r["fp_episodes_healthy"] for r in rs]),
+            "fp_events_at_healthy": sum(r["fp_events_at_healthy"] for r in rs),
+            "fp_events_missed_refute": sum(r["fp_events_missed_refute"] for r in rs),
+            "stale_views": sum(r["stale_views"] for r in rs),
+            "runs_with_stale_views": sum(r["stale_views"] > 0 for r in rs),
             "fp_events_slow": sum(r["fp_events_slow"] for r in rs),
             "suspicions_healthy": sum(r["suspicions_healthy"] for r in rs),
             "packets_per_node_sec": statistics.mean(r["packets_per_node_sec"] for r in rs),
@@ -117,26 +147,32 @@ def summarize(rows, keys):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--only", choices=["scaling", "slow", "loss"])
+    ap.add_argument("--only", choices=["scaling", "slow", "loss", "push_pull"])
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     args = ap.parse_args()
-    seeds = 2 if args.quick else 5
+    seeds = 2 if args.quick else 10
     dur = 150.0 if args.quick else 300.0
     base = dict(loss=0.01, slow=0, delay=0.0, crashes=2, duration=dur, warmup=30.0)
 
     exps = {}
     sizes = [16, 32, 64] if args.quick else [16, 32, 64, 128, 256]
     exps["scaling"] = ([dict(base, exp="scaling", variant=v, n=n, seed=s, crashes=3)
-                        for v in ("swim", "lifeguard", "heartbeat") for n in sizes
-                        for s in range(min(seeds, 3))], ["variant", "n"])
+                        for v in ("swim", "lifeguard", "heartbeat-5s") for n in sizes
+                        for s in range(min(seeds, 5))], ["variant", "n"])
     delays = [1.0, 4.0] if args.quick else [0.5, 1.0, 2.0, 4.0, 8.0]
     exps["slow"] = ([dict(base, exp="slow", variant=v, n=64, seed=s, slow=4, delay=d)
-                     for v in VARIANTS for d in delays for s in range(seeds)],
+                     for v in (*ABLATION, *HEARTBEATS) for d in delays for s in range(seeds)],
                     ["variant", "delay"])
     losses = [0.0, 0.1] if args.quick else [0.0, 0.05, 0.10, 0.20]
     exps["loss"] = ([dict(base, exp="loss", variant=v, n=64, seed=s, loss=p)
-                     for v in ("swim", "lifeguard", "heartbeat") for p in losses
-                     for s in range(min(seeds, 3))], ["variant", "loss"])
+                     for v in ("swim", "lifeguard", *HEARTBEATS) for p in losses
+                     for s in range(seeds)], ["variant", "loss"])
+    exps["push_pull"] = ([dict(base, exp="push_pull", variant=v, n=64, seed=s, crashes=0,
+                               heal_at=dur - 120.0, scenario=sc, **faults)
+                          for v in ("swim", "swim+pushpull", "lifeguard", "lifeguard+pushpull")
+                          for sc, faults in (("loss 20%", dict(loss=0.2)),
+                                             ("slow nodes 2 s", dict(slow=4, delay=2.0)))
+                          for s in range(seeds)], ["scenario", "variant"])
 
     REPORTS.mkdir(exist_ok=True)
     meta = {"quick": args.quick, "seeds": seeds, "duration_s": dur,
@@ -147,7 +183,7 @@ def main() -> None:
                 continue
             t0 = time.time()
             # longest jobs first for better packing
-            jobs.sort(key=lambda j: -(j["n"] ** 2 if j["variant"] == "heartbeat" else j["n"] * 8))
+            jobs.sort(key=lambda j: -(j["n"] ** 2 if j["variant"] in HEARTBEATS else j["n"] * 8))
             rows = list(pool.map(run_one, jobs))
             summary = summarize(rows, keys)
             (REPORTS / f"{name}.json").write_text(json.dumps(

@@ -1,329 +1,464 @@
 {
  "meta": {
   "quick": false,
-  "seeds": 5,
+  "seeds": 10,
   "duration_s": 300.0,
   "python": "3.11.16",
   "workers": 10,
   "experiment": "scaling",
-  "jobs": 45,
-  "wall_s": 30.9
+  "jobs": 75,
+  "wall_s": 38.1
  },
  "summary": [
   {
-   "variant": "heartbeat",
-   "n": 128,
-   "runs": 3,
-   "crashes": 9,
-   "undetected": 0,
-   "first_detect_median_s": 4.078669695951447,
-   "first_detect_p95_s": 4.910668409315974,
-   "full_detect_median_s": 5.546801553536625,
-   "full_detect_p95_s": 5.978898815003049,
-   "fp_events_healthy": 0,
-   "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
-   "fp_events_slow": 0,
-   "suspicions_healthy": 0,
-   "packets_per_node_sec": 125.362890625,
-   "bytes_per_node_sec": 3008.709375,
-   "refutes": 0,
-   "max_lhm": 0,
-   "observed_hours": 0.225
-  },
-  {
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 16,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
    "first_detect_median_s": 4.474570678688565,
-   "first_detect_p95_s": 5.0720644391393535,
+   "first_detect_p95_s": 4.956034271889251,
    "full_detect_median_s": 5.323832764833156,
-   "full_detect_p95_s": 5.925975284801609,
+   "full_detect_p95_s": 5.793340083761677,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
    "packets_per_node_sec": 13.453125,
    "bytes_per_node_sec": 322.875,
    "refutes": 0,
    "max_lhm": 0,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
-   "variant": "heartbeat",
-   "n": 256,
-   "runs": 3,
-   "crashes": 9,
-   "undetected": 0,
-   "first_detect_median_s": 3.7971973592492674,
-   "first_detect_p95_s": 4.572576739342651,
-   "full_detect_median_s": 5.3481459495630475,
-   "full_detect_p95_s": 5.97905012007277,
-   "fp_events_healthy": 0,
-   "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
-   "fp_events_slow": 0,
-   "suspicions_healthy": 0,
-   "packets_per_node_sec": 253.3564453125,
-   "bytes_per_node_sec": 6080.5546875,
-   "refutes": 0,
-   "max_lhm": 0,
-   "observed_hours": 0.225
-  },
-  {
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 32,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 4.5715068868944115,
-   "first_detect_p95_s": 4.965242141552125,
-   "full_detect_median_s": 5.565596676564013,
-   "full_detect_p95_s": 5.958209379817276,
+   "first_detect_median_s": 4.361522774914079,
+   "first_detect_p95_s": 4.894718613100309,
+   "full_detect_median_s": 5.259008491715463,
+   "full_detect_p95_s": 5.747217947344268,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
    "packets_per_node_sec": 29.4015625,
    "bytes_per_node_sec": 705.6375,
    "refutes": 0,
    "max_lhm": 0,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 64,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 4.367349691243504,
-   "first_detect_p95_s": 4.978354858371006,
-   "full_detect_median_s": 5.53610682315653,
-   "full_detect_p95_s": 5.965919188024941,
+   "first_detect_median_s": 4.068128643445448,
+   "first_detect_p95_s": 4.893999759110272,
+   "full_detect_median_s": 5.365705260611463,
+   "full_detect_p95_s": 5.947057754476532,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
    "packets_per_node_sec": 61.37578125,
    "bytes_per_node_sec": 1473.01875,
    "refutes": 0,
    "max_lhm": 0,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
-   "variant": "lifeguard",
+   "variant": "heartbeat-5s",
    "n": 128,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 11.2186307643926,
-   "first_detect_p95_s": 12.932875704264717,
-   "full_detect_median_s": 11.571147333205914,
-   "full_detect_p95_s": 13.406743796080576,
+   "first_detect_median_s": 4.042219508056519,
+   "first_detect_p95_s": 4.531922868641914,
+   "full_detect_median_s": 5.458606709387055,
+   "full_detect_p95_s": 5.88687714961236,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.974670138888889,
-   "bytes_per_node_sec": 99.92347222222222,
+   "packets_per_node_sec": 125.362890625,
+   "bytes_per_node_sec": 3008.709375,
    "refutes": 0,
-   "max_lhm": 1,
-   "observed_hours": 0.225
+   "max_lhm": 0,
+   "observed_hours": 0.375
+  },
+  {
+   "variant": "heartbeat-5s",
+   "n": 256,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
+   "undetected": 0,
+   "first_detect_median_s": 3.83548164563274,
+   "first_detect_p95_s": 4.5065128543551225,
+   "full_detect_median_s": 5.3481459495630475,
+   "full_detect_p95_s": 5.800591091323554,
+   "fp_events_healthy": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
+   "fp_events_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 253.3564453125,
+   "bytes_per_node_sec": 6080.5546875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "observed_hours": 0.375
   },
   {
    "variant": "lifeguard",
    "n": 16,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 6.931070895603767,
-   "first_detect_p95_s": 7.69321862247844,
-   "full_detect_median_s": 7.146097705865117,
-   "full_detect_p95_s": 7.801827592238837,
+   "first_detect_median_s": 6.359392275964552,
+   "first_detect_p95_s": 7.4393816255134055,
+   "full_detect_median_s": 6.523827353731008,
+   "full_detect_p95_s": 7.599510435383408,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.371111111111111,
-   "bytes_per_node_sec": 70.38222222222223,
+   "packets_per_node_sec": 2.2266250000000003,
+   "bytes_per_node_sec": 61.48166666666667,
    "refutes": 0,
    "max_lhm": 1,
-   "observed_hours": 0.225
-  },
-  {
-   "variant": "lifeguard",
-   "n": 256,
-   "runs": 3,
-   "crashes": 9,
-   "undetected": 0,
-   "first_detect_median_s": 11.66064462642592,
-   "first_detect_p95_s": 13.150620681688295,
-   "full_detect_median_s": 12.050396795677273,
-   "full_detect_p95_s": 13.627966852119414,
-   "fp_events_healthy": 0,
-   "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
-   "fp_events_slow": 0,
-   "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.0875434027777775,
-   "bytes_per_node_sec": 106.21715277777777,
-   "refutes": 0,
-   "max_lhm": 1,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
    "variant": "lifeguard",
    "n": 32,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 7.492620154650638,
-   "first_detect_p95_s": 9.247305772660667,
-   "full_detect_median_s": 7.716371658558302,
-   "full_detect_p95_s": 9.616990594622663,
+   "first_detect_median_s": 7.619256843070374,
+   "first_detect_p95_s": 8.831641383884232,
+   "full_detect_median_s": 7.8973369401157925,
+   "full_detect_p95_s": 9.10924531637977,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.5204166666666667,
-   "bytes_per_node_sec": 75.15333333333334,
+   "packets_per_node_sec": 2.36625,
+   "bytes_per_node_sec": 65.67533333333333,
+   "refutes": 0,
+   "max_lhm": 1,
+   "observed_hours": 0.375
+  },
+  {
+   "variant": "lifeguard",
+   "n": 64,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
+   "undetected": 0,
+   "first_detect_median_s": 8.88203798949101,
+   "first_detect_p95_s": 10.0918069801493,
+   "full_detect_median_s": 9.234452499971638,
+   "full_detect_p95_s": 10.352999734375771,
+   "fp_events_healthy": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
+   "fp_events_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.41575,
+   "bytes_per_node_sec": 66.98566666666667,
    "refutes": 0,
    "max_lhm": 2,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
    "variant": "lifeguard",
-   "n": 64,
-   "runs": 3,
-   "crashes": 9,
+   "n": 128,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 8.790541365533755,
-   "first_detect_p95_s": 11.394523800242354,
-   "full_detect_median_s": 9.144241877083473,
-   "full_detect_p95_s": 11.708829916887538,
+   "first_detect_median_s": 10.262315216724886,
+   "first_detect_p95_s": 12.200054847710106,
+   "full_detect_median_s": 10.55280603848378,
+   "full_detect_p95_s": 12.543640346181562,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.7103125,
-   "bytes_per_node_sec": 84.86416666666666,
+   "packets_per_node_sec": 2.5656666666666665,
+   "bytes_per_node_sec": 75.02883333333332,
    "refutes": 0,
    "max_lhm": 1,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
-   "variant": "swim",
-   "n": 128,
-   "runs": 3,
-   "crashes": 9,
+   "variant": "lifeguard",
+   "n": 256,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 9.739047648656992,
-   "first_detect_p95_s": 12.200054847710106,
-   "full_detect_median_s": 10.222071111847669,
-   "full_detect_p95_s": 12.6178844153945,
+   "first_detect_median_s": 11.66064462642592,
+   "first_detect_p95_s": 13.09053068676971,
+   "full_detect_median_s": 12.037730288442049,
+   "full_detect_p95_s": 13.541345680967908,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.9889149305555556,
-   "bytes_per_node_sec": 100.88534722222222,
+   "packets_per_node_sec": 2.5556796875,
+   "bytes_per_node_sec": 73.8900625,
    "refutes": 0,
-   "max_lhm": 0,
-   "observed_hours": 0.225
+   "max_lhm": 1,
+   "observed_hours": 0.375
   },
   {
    "variant": "swim",
    "n": 16,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 6.294636107780747,
-   "first_detect_p95_s": 8.630340321024335,
-   "full_detect_median_s": 6.452007229367922,
-   "full_detect_p95_s": 8.744596861469063,
+   "first_detect_median_s": 6.631367460927606,
+   "first_detect_p95_s": 8.100110395337424,
+   "full_detect_median_s": 6.873646707001143,
+   "full_detect_p95_s": 8.330082785665837,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.37,
-   "bytes_per_node_sec": 70.69555555555556,
+   "packets_per_node_sec": 2.119875,
+   "bytes_per_node_sec": 55.357,
    "refutes": 0,
    "max_lhm": 0,
-   "observed_hours": 0.225
-  },
-  {
-   "variant": "swim",
-   "n": 256,
-   "runs": 3,
-   "crashes": 9,
-   "undetected": 0,
-   "first_detect_median_s": 11.66064462642592,
-   "first_detect_p95_s": 13.150620681688295,
-   "full_detect_median_s": 12.050151630926564,
-   "full_detect_p95_s": 13.642549611597644,
-   "fp_events_healthy": 0,
-   "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
-   "fp_events_slow": 0,
-   "suspicions_healthy": 504,
-   "packets_per_node_sec": 3.1225651041666667,
-   "bytes_per_node_sec": 108.32697916666666,
-   "refutes": 2,
-   "max_lhm": 0,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
    "variant": "swim",
    "n": 32,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 7.496581252064459,
-   "first_detect_p95_s": 8.04284926299107,
-   "full_detect_median_s": 7.768792212309037,
-   "full_detect_p95_s": 8.343847616972369,
+   "first_detect_median_s": 7.549464944176805,
+   "first_detect_p95_s": 8.52840768601132,
+   "full_detect_median_s": 7.813558564860614,
+   "full_detect_p95_s": 8.71160982701602,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.526597222222222,
-   "bytes_per_node_sec": 75.84388888888888,
+   "packets_per_node_sec": 2.2526875,
+   "bytes_per_node_sec": 58.8645,
    "refutes": 0,
    "max_lhm": 0,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
   },
   {
    "variant": "swim",
    "n": 64,
-   "runs": 3,
-   "crashes": 9,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
    "undetected": 0,
-   "first_detect_median_s": 9.25990661226237,
-   "first_detect_p95_s": 11.394523800242354,
-   "full_detect_median_s": 9.582070071590522,
-   "full_detect_p95_s": 11.69228022253374,
+   "first_detect_median_s": 8.751457239563791,
+   "first_detect_p95_s": 10.868601526075963,
+   "full_detect_median_s": 9.066470814030993,
+   "full_detect_p95_s": 11.19862799209659,
    "fp_events_healthy": 0,
    "fp_episodes_healthy": 0,
-   "fp_episodes_healthy_per_hour": 0.0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
+   "fp_events_slow": 0,
+   "suspicions_healthy": 57,
+   "packets_per_node_sec": 2.311770833333333,
+   "bytes_per_node_sec": 60.691833333333335,
+   "refutes": 1,
+   "max_lhm": 0,
+   "observed_hours": 0.375
+  },
+  {
+   "variant": "swim",
+   "n": 128,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
+   "undetected": 0,
+   "first_detect_median_s": 10.371249155713087,
+   "first_detect_p95_s": 12.326395917014139,
+   "full_detect_median_s": 10.653852094266341,
+   "full_detect_p95_s": 12.656186949854458,
+   "fp_events_healthy": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
    "fp_events_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.689513888888889,
-   "bytes_per_node_sec": 83.77055555555556,
+   "packets_per_node_sec": 2.4058645833333334,
+   "bytes_per_node_sec": 65.30075000000001,
    "refutes": 0,
    "max_lhm": 0,
-   "observed_hours": 0.225
+   "observed_hours": 0.375
+  },
+  {
+   "variant": "swim",
+   "n": 256,
+   "runs": 5,
+   "crashes": 15,
+   "already_dead": 0,
+   "undetected": 0,
+   "first_detect_median_s": 11.66064462642592,
+   "first_detect_p95_s": 13.09053068676971,
+   "full_detect_median_s": 12.1123569327886,
+   "full_detect_p95_s": 13.530114575526909,
+   "fp_events_healthy": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_healthy_per_run": 0,
+   "fp_episodes_healthy_per_run_ci95": [
+    0.0,
+    0.0
+   ],
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "runs_with_stale_views": 0,
+   "fp_events_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.418734375,
+   "bytes_per_node_sec": 65.668625,
+   "refutes": 0,
+   "max_lhm": 0,
+   "observed_hours": 0.375
   }
  ],
  "runs": [
@@ -335,7 +470,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 256,
    "seed": 0,
    "first_detect": [
@@ -349,8 +484,12 @@
     5.496156169800429
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -358,7 +497,7 @@
    "bytes_per_node_sec": 6080.5546875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 30.601
+   "wall_s": 37.635
   },
   {
    "loss": 0.01,
@@ -368,7 +507,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 256,
    "seed": 1,
    "first_detect": [
@@ -382,8 +521,12 @@
     5.3481459495630475
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -391,7 +534,7 @@
    "bytes_per_node_sec": 6080.5546875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 30.831
+   "wall_s": 37.635
   },
   {
    "loss": 0.01,
@@ -401,7 +544,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 256,
    "seed": 2,
    "first_detect": [
@@ -415,8 +558,12 @@
     5.495652862575412
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -424,7 +571,7 @@
    "bytes_per_node_sec": 6080.5546875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 30.784
+   "wall_s": 38.009
   },
   {
    "loss": 0.01,
@@ -434,7 +581,81 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
+   "n": 256,
+   "seed": 3,
+   "first_detect": [
+    4.073397182232,
+    4.5065128543551225,
+    3.9412953978571466
+   ],
+   "full_detect": [
+    5.678441430733656,
+    5.492348148027531,
+    5.0117238981313506
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 253.3564453125,
+   "bytes_per_node_sec": 6080.5546875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 37.73
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 256,
+   "seed": 4,
+   "first_detect": [
+    3.83548164563274,
+    3.163428704252965,
+    3.1371313948359614
+   ],
+   "full_detect": [
+    5.75154807406409,
+    5.025122952847937,
+    5.0521947907680556
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 253.3564453125,
+   "bytes_per_node_sec": 6080.5546875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 37.862
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
    "n": 128,
    "seed": 0,
    "first_detect": [
@@ -448,8 +669,12 @@
     5.546801553536625
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -457,7 +682,7 @@
    "bytes_per_node_sec": 3008.709375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 8.813
+   "wall_s": 8.497
   },
   {
    "loss": 0.01,
@@ -467,7 +692,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 128,
    "seed": 1,
    "first_detect": [
@@ -481,8 +706,12 @@
     5.88687714961236
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -490,7 +719,7 @@
    "bytes_per_node_sec": 3008.709375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 8.645
+   "wall_s": 8.332
   },
   {
    "loss": 0.01,
@@ -500,7 +729,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 128,
    "seed": 2,
    "first_detect": [
@@ -514,8 +743,12 @@
     5.134658168423073
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -523,7 +756,7 @@
    "bytes_per_node_sec": 3008.709375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 8.843
+   "wall_s": 8.476
   },
   {
    "loss": 0.01,
@@ -533,7 +766,81 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
+   "n": 128,
+   "seed": 3,
+   "first_detect": [
+    4.277082207167851,
+    3.865918239085744,
+    3.765236259766084
+   ],
+   "full_detect": [
+    5.503426394524183,
+    5.503426394524183,
+    5.21286179289649
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 125.362890625,
+   "bytes_per_node_sec": 3008.709375,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 8.463
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 128,
+   "seed": 4,
+   "first_detect": [
+    3.819876821044957,
+    4.327241241787192,
+    3.884907334235919
+   ],
+   "full_detect": [
+    5.025122952847937,
+    5.3033598195388265,
+    5.249175172671983
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 125.362890625,
+   "bytes_per_node_sec": 3008.709375,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 8.485
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
    "n": 64,
    "seed": 0,
    "first_detect": [
@@ -547,8 +854,12 @@
     5.965919188024941
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -556,7 +867,7 @@
    "bytes_per_node_sec": 1473.01875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 1.831
+   "wall_s": 1.853
   },
   {
    "loss": 0.01,
@@ -566,7 +877,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 64,
    "seed": 1,
    "first_detect": [
@@ -580,8 +891,12 @@
     5.349118667496782
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -589,7 +904,7 @@
    "bytes_per_node_sec": 1473.01875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 1.946
+   "wall_s": 1.866
   },
   {
    "loss": 0.01,
@@ -599,7 +914,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 64,
    "seed": 2,
    "first_detect": [
@@ -613,8 +928,12 @@
     5.872248143503441
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -622,7 +941,81 @@
    "bytes_per_node_sec": 1473.01875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 1.908
+   "wall_s": 1.888
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 64,
+   "seed": 3,
+   "first_detect": [
+    4.807836805693682,
+    4.068128643445448,
+    4.21286179289649
+   ],
+   "full_detect": [
+    5.799380662275368,
+    5.042992547232416,
+    5.947057754476532
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 61.37578125,
+   "bytes_per_node_sec": 1473.01875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 1.864
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 64,
+   "seed": 4,
+   "first_detect": [
+    3.894444782334972,
+    3.4572138775293695,
+    3.228373206620006
+   ],
+   "full_detect": [
+    5.252182476374543,
+    5.346033640315454,
+    5.0362939034836245
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 61.37578125,
+   "bytes_per_node_sec": 1473.01875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 1.902
   },
   {
    "loss": 0.01,
@@ -641,21 +1034,25 @@
     10.846040725860803
    ],
    "full_detect": [
-    12.665666263458604,
-    11.140503004822989,
-    11.347180655472556
+    12.603371984657684,
+    11.225964100010145,
+    11.271400198841548
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
-   "suspicions_healthy": 252,
-   "packets_per_node_sec": 3.2382161458333334,
-   "bytes_per_node_sec": 115.4184375,
-   "refutes": 1,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4194791666666666,
+   "bytes_per_node_sec": 65.6875,
+   "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 7.041
+   "wall_s": 5.17
   },
   {
    "loss": 0.01,
@@ -674,21 +1071,25 @@
     11.66064462642592
    ],
    "full_detect": [
-    13.642549611597644,
-    12.512578279958973,
-    12.050151630926564
+    13.668606668969261,
+    12.41375088167905,
+    12.1123569327886
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
-   "suspicions_healthy": 252,
-   "packets_per_node_sec": 3.0736197916666668,
-   "bytes_per_node_sec": 105.48645833333333,
-   "refutes": 1,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4136588541666666,
+   "bytes_per_node_sec": 65.5478125,
+   "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 6.424
+   "wall_s": 5.175
   },
   {
    "loss": 0.01,
@@ -707,21 +1108,99 @@
     12.024831411535956
    ],
    "full_detect": [
-    11.7181663476443,
-    11.117402109733206,
-    12.515971070297041
+    11.67411276217588,
+    11.252256079167552,
+    12.550401359077597
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.055859375,
-   "bytes_per_node_sec": 104.07604166666667,
+   "packets_per_node_sec": 2.421158854166667,
+   "bytes_per_node_sec": 65.7228125,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 6.67
+   "wall_s": 5.152
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 256,
+   "seed": 3,
+   "first_detect": [
+    10.674110511614913,
+    13.09053068676971,
+    12.036538480657669
+   ],
+   "full_detect": [
+    11.128632129624961,
+    13.530114575526909,
+    12.449472945265569
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4224088541666666,
+   "bytes_per_node_sec": 65.7578125,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 5.172
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 256,
+   "seed": 4,
+   "first_detect": [
+    10.934401105361175,
+    12.613228445373721,
+    11.53018960710179
+   ],
+   "full_detect": [
+    11.301860854939449,
+    13.074262124122725,
+    11.969865180172832
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4169661458333334,
+   "bytes_per_node_sec": 65.6271875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 5.036
   },
   {
    "loss": 0.01,
@@ -736,25 +1215,29 @@
    "seed": 0,
    "first_detect": [
     12.215548300630587,
-    10.721495622214206,
+    10.725550167071333,
     10.846040725860803
    ],
    "full_detect": [
-    12.644348844470116,
-    11.107964118089086,
-    11.230183032870485
+    12.594709489835026,
+    11.094259833129513,
+    11.336230877598268
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.1705859375,
-   "bytes_per_node_sec": 111.33822916666666,
+   "packets_per_node_sec": 2.5389583333333334,
+   "bytes_per_node_sec": 73.0375,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 7.333
+   "wall_s": 5.716
   },
   {
    "loss": 0.01,
@@ -773,21 +1256,25 @@
     11.66064462642592
    ],
    "full_detect": [
-    13.627966852119414,
-    12.436097343720462,
-    12.050396795677273
+    13.586274241476403,
+    12.461463492683379,
+    12.035860564755637
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.0373046875,
-   "bytes_per_node_sec": 103.27989583333333,
+   "packets_per_node_sec": 2.5524088541666665,
+   "bytes_per_node_sec": 73.7015625,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 6.504
+   "wall_s": 5.559
   },
   {
    "loss": 0.01,
@@ -806,21 +1293,99 @@
     12.024831411535956
    ],
    "full_detect": [
-    11.659279486170988,
-    11.167703822160263,
-    12.518002814252782
+    11.626075542260153,
+    11.136577763461673,
+    12.466858433571844
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.0547395833333333,
-   "bytes_per_node_sec": 104.03333333333333,
+   "packets_per_node_sec": 2.5209114583333334,
+   "bytes_per_node_sec": 71.75770833333333,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 6.193
+   "wall_s": 5.763
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 256,
+   "seed": 3,
+   "first_detect": [
+    10.674110511614913,
+    13.09053068676971,
+    12.036538480657669
+   ],
+   "full_detect": [
+    11.145836289250596,
+    13.541345680967908,
+    12.435159008898836
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.5809635416666667,
+   "bytes_per_node_sec": 75.333125,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 5.753
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 256,
+   "seed": 4,
+   "first_detect": [
+    10.934401105361175,
+    12.613228445373721,
+    11.53018960710179
+   ],
+   "full_detect": [
+    11.360658500202817,
+    13.150690136779247,
+    12.037730288442049
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.58515625,
+   "bytes_per_node_sec": 75.62041666666667,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 5.808
   },
   {
    "loss": 0.01,
@@ -835,25 +1400,29 @@
    "seed": 0,
    "first_detect": [
     11.14118286641839,
-    9.739047648656992,
-    9.672973293730195
+    10.371249155713087,
+    9.4749088352726
    ],
    "full_detect": [
-    11.445657761062407,
-    10.116326420976208,
-    9.992361785034092
+    11.521623054449748,
+    10.653852094266341,
+    9.792243782363187
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.0790104166666667,
-   "bytes_per_node_sec": 106.28458333333333,
+   "packets_per_node_sec": 2.400520833333333,
+   "bytes_per_node_sec": 65.1725,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 1.934
+   "wall_s": 1.614
   },
   {
    "loss": 0.01,
@@ -868,25 +1437,29 @@
    "seed": 1,
    "first_detect": [
     10.176057825935757,
-    11.503485732253694,
-    9.73617062074959
+    12.326395917014139,
+    11.489753028900111
    ],
    "full_detect": [
-    10.548848988643087,
-    11.873354796803284,
-    10.126503764977713
+    10.506194925368433,
+    12.656186949854458,
+    11.951157203331178
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.933359375,
-   "bytes_per_node_sec": 97.76895833333333,
+   "packets_per_node_sec": 2.40125,
+   "bytes_per_node_sec": 65.19,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 1.938
+   "wall_s": 1.597
   },
   {
    "loss": 0.01,
@@ -901,25 +1474,103 @@
    "seed": 2,
    "first_detect": [
     12.200054847710106,
-    9.714183470240954,
-    9.477940625312925
+    10.867112502639145,
+    9.738403861405487
    ],
    "full_detect": [
-    12.6178844153945,
-    10.222071111847669,
-    9.781945712870623
+    12.566103930817135,
+    11.206171769948156,
+    10.108593252497172
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.954375,
-   "bytes_per_node_sec": 98.6025,
+   "packets_per_node_sec": 2.4081770833333334,
+   "bytes_per_node_sec": 65.35625,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 1.887
+   "wall_s": 1.614
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 128,
+   "seed": 3,
+   "first_detect": [
+    10.262315216724886,
+    9.49000587112883,
+    9.704813180642219
+   ],
+   "full_detect": [
+    10.51291416526442,
+    9.860977810744401,
+    10.09067489959358
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4106770833333333,
+   "bytes_per_node_sec": 65.41625,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 1.59
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 128,
+   "seed": 4,
+   "first_detect": [
+    10.681022354966018,
+    9.935788918347242,
+    13.512954950544895
+   ],
+   "full_detect": [
+    11.034181333063643,
+    10.399399827689024,
+    13.860515708825488
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4086979166666667,
+   "bytes_per_node_sec": 65.36875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 1.569
   },
   {
    "loss": 0.01,
@@ -934,25 +1585,29 @@
    "seed": 0,
    "first_detect": [
     11.14118286641839,
-    9.796235573819615,
-    11.362262937225495
+    10.83625949811048,
+    9.644999943179585
    ],
    "full_detect": [
-    11.53273011456109,
-    10.24558165175182,
-    11.90356299724408
+    11.467151900642463,
+    11.234714638767173,
+    10.0620211055367
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 3.0022395833333335,
-   "bytes_per_node_sec": 101.69375,
+   "packets_per_node_sec": 2.545234375,
+   "bytes_per_node_sec": 73.975625,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 2.025
+   "wall_s": 1.719
   },
   {
    "loss": 0.01,
@@ -967,25 +1622,29 @@
    "seed": 1,
    "first_detect": [
     10.176057825935757,
-    12.932875704264717,
-    11.796463509399814
+    9.532419871064207,
+    11.745043223037328
    ],
    "full_detect": [
-    10.48432833969079,
-    13.406743796080576,
-    12.157725940126113
+    10.482999159616497,
+    9.910250221001093,
+    12.134223893879408
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.98828125,
-   "bytes_per_node_sec": 100.85291666666667,
+   "packets_per_node_sec": 2.6039583333333334,
+   "bytes_per_node_sec": 77.48666666666666,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 1.984
+   "wall_s": 1.728
   },
   {
    "loss": 0.01,
@@ -1000,25 +1659,29 @@
    "seed": 2,
    "first_detect": [
     12.200054847710106,
-    10.714183470240954,
-    11.2186307643926
+    9.651032747441462,
+    9.767187441081717
    ],
    "full_detect": [
-    12.612897002618965,
-    11.209964265092026,
-    11.571147333205914
+    12.543640346181562,
+    10.073161510287179,
+    10.257048640919322
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.9334895833333334,
-   "bytes_per_node_sec": 97.22375,
+   "packets_per_node_sec": 2.5915625,
+   "bytes_per_node_sec": 76.565,
    "refutes": 0,
-   "max_lhm": 1,
-   "wall_s": 1.933
+   "max_lhm": 0,
+   "wall_s": 1.745
   },
   {
    "loss": 0.01,
@@ -1028,7 +1691,81 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "lifeguard",
+   "n": 128,
+   "seed": 3,
+   "first_detect": [
+    10.262315216724886,
+    9.492856557041193,
+    15.000139110261017
+   ],
+   "full_detect": [
+    10.55280603848378,
+    9.903604162099327,
+    15.442646851200948
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.5676041666666665,
+   "bytes_per_node_sec": 75.09666666666666,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 1.737
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 128,
+   "seed": 4,
+   "first_detect": [
+    10.681022354966018,
+    9.620331021861972,
+    11.512954950544895
+   ],
+   "full_detect": [
+    11.116288779303332,
+    10.000654184619208,
+    11.878155863543299
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.5199739583333334,
+   "bytes_per_node_sec": 72.02020833333333,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 1.699
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
    "n": 32,
    "seed": 0,
    "first_detect": [
@@ -1042,8 +1779,12 @@
     5.259008491715463
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -1051,7 +1792,7 @@
    "bytes_per_node_sec": 705.6375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.452
+   "wall_s": 0.454
   },
   {
    "loss": 0.01,
@@ -1061,7 +1802,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 32,
    "seed": 1,
    "first_detect": [
@@ -1075,8 +1816,12 @@
     5.186337988226285
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -1084,7 +1829,7 @@
    "bytes_per_node_sec": 705.6375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.436
+   "wall_s": 0.466
   },
   {
    "loss": 0.01,
@@ -1094,7 +1839,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 32,
    "seed": 2,
    "first_detect": [
@@ -1108,8 +1853,12 @@
     5.0717546900555135
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -1117,7 +1866,81 @@
    "bytes_per_node_sec": 705.6375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.431
+   "wall_s": 0.465
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 32,
+   "seed": 3,
+   "first_detect": [
+    4.103375057688055,
+    4.103375057688055,
+    4.103375057688055
+   ],
+   "full_detect": [
+    4.945895892945174,
+    4.945895892945174,
+    4.945895892945174
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 29.4015625,
+   "bytes_per_node_sec": 705.6375,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.462
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 32,
+   "seed": 4,
+   "first_detect": [
+    4.137131394835961,
+    4.61992266713267,
+    4.31557470831649
+   ],
+   "full_detect": [
+    5.111472770074641,
+    5.6144501136372185,
+    5.137131394835961
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 29.4015625,
+   "bytes_per_node_sec": 705.6375,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.461
   },
   {
    "loss": 0.01,
@@ -1132,25 +1955,29 @@
    "seed": 0,
    "first_detect": [
     9.548552660768706,
-    10.168136352354423,
-    9.25990661226237
+    9.16328138583927,
+    8.708648322598805
    ],
    "full_detect": [
-    9.857753115290052,
-    10.500029810101921,
-    9.582070071590522
+    9.847166483479171,
+    9.51457064525465,
+    9.066470814030993
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.65078125,
-   "bytes_per_node_sec": 81.21041666666666,
+   "packets_per_node_sec": 2.31890625,
+   "bytes_per_node_sec": 60.61375,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.556
+   "wall_s": 0.493
   },
   {
    "loss": 0.01,
@@ -1165,25 +1992,29 @@
    "seed": 1,
    "first_detect": [
     8.375160010024231,
-    8.632365070338949,
-    9.667076015196614
+    8.751457239563791,
+    9.747986349090155
    ],
    "full_detect": [
-    8.696839353940888,
-    8.900398425674183,
-    10.01773620329817
+    8.73487567216182,
+    9.160389703480831,
+    10.220778397321965
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.7006770833333333,
-   "bytes_per_node_sec": 84.59125,
+   "packets_per_node_sec": 2.29796875,
+   "bytes_per_node_sec": 60.11125,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.581
+   "wall_s": 0.522
   },
   {
    "loss": 0.01,
@@ -1198,25 +2029,103 @@
    "seed": 2,
    "first_detect": [
     11.394523800242354,
-    8.367166102121132,
-    8.246025202835682
+    8.333627415148044,
+    8.753701893764998
    ],
    "full_detect": [
-    11.69228022253374,
-    8.691487247495331,
-    8.556578899389564
+    11.690106475630571,
+    8.596148842194083,
+    9.02947150222343
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.7170833333333335,
-   "bytes_per_node_sec": 85.51,
+   "packets_per_node_sec": 2.3154166666666667,
+   "bytes_per_node_sec": 60.53,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.586
+   "wall_s": 0.505
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 64,
+   "seed": 3,
+   "first_detect": [
+    8.309784258460837,
+    8.4549108024693,
+    10.868601526075963
+   ],
+   "full_detect": [
+    8.625524331240754,
+    8.769204699118063,
+    11.19862799209659
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.2773958333333333,
+   "bytes_per_node_sec": 59.6175,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.528
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 64,
+   "seed": 4,
+   "first_detect": [
+    8.249842848783487,
+    9.817284864946998,
+    8.176919689840844
+   ],
+   "full_detect": [
+    8.496017035431507,
+    10.088010040306358,
+    8.54863945176001
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 57,
+   "packets_per_node_sec": 2.3491666666666666,
+   "bytes_per_node_sec": 62.586666666666666,
+   "refutes": 1,
+   "max_lhm": 0,
+   "wall_s": 0.513
   },
   {
    "loss": 0.01,
@@ -1231,25 +2140,29 @@
    "seed": 0,
    "first_detect": [
     9.11298797238804,
-    9.209640445212301,
-    9.413084520702341
+    9.820263892704048,
+    8.521413013820876
    ],
    "full_detect": [
-    9.39483341543091,
-    9.44756966221317,
-    9.689317231471364
+    9.475072324034173,
+    10.139451738185215,
+    8.757888773721874
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.6855729166666666,
-   "bytes_per_node_sec": 83.35875,
+   "packets_per_node_sec": 2.4320833333333334,
+   "bytes_per_node_sec": 67.72166666666666,
    "refutes": 0,
-   "max_lhm": 1,
-   "wall_s": 0.572
+   "max_lhm": 0,
+   "wall_s": 0.571
   },
   {
    "loss": 0.01,
@@ -1264,25 +2177,29 @@
    "seed": 1,
    "first_detect": [
     8.778814937685027,
-    8.233727026573291,
-    8.790541365533755
+    9.472107133602634,
+    9.162408326680435
    ],
    "full_detect": [
-    9.144241877083473,
-    8.499499534577893,
-    9.05206390196443
+    9.197214208883778,
+    9.84333472112533,
+    9.514236491605885
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.679427083333333,
-   "bytes_per_node_sec": 82.94625,
+   "packets_per_node_sec": 2.415677083333333,
+   "bytes_per_node_sec": 67.21125,
    "refutes": 0,
-   "max_lhm": 0,
-   "wall_s": 0.595
+   "max_lhm": 1,
+   "wall_s": 0.544
   },
   {
    "loss": 0.01,
@@ -1297,25 +2214,103 @@
    "seed": 2,
    "first_detect": [
     11.394523800242354,
-    8.364242748165594,
-    8.405384621610636
+    8.34828787041505,
+    8.403292355313738
    ],
    "full_detect": [
-    11.708829916887538,
-    8.690134206202032,
-    8.681636730865279
+    11.850720031325295,
+    8.741880093881974,
+    8.707791764601808
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.7659375,
-   "bytes_per_node_sec": 88.2875,
+   "packets_per_node_sec": 2.3872395833333333,
+   "bytes_per_node_sec": 65.17541666666666,
    "refutes": 0,
-   "max_lhm": 0,
-   "wall_s": 0.658
+   "max_lhm": 2,
+   "wall_s": 0.527
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 64,
+   "seed": 3,
+   "first_detect": [
+    8.309784258460837,
+    8.300737255502384,
+    8.88203798949101
+   ],
+   "full_detect": [
+    8.608002399342638,
+    8.637281596022149,
+    9.234452499971638
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4042708333333334,
+   "bytes_per_node_sec": 66.93416666666667,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 0.553
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 64,
+   "seed": 4,
+   "first_detect": [
+    8.710469552173208,
+    10.0918069801493,
+    9.176919689840844
+   ],
+   "full_detect": [
+    9.00607287146822,
+    10.352999734375771,
+    9.503462016704674
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.4394791666666666,
+   "bytes_per_node_sec": 67.88583333333334,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 0.518
   },
   {
    "loss": 0.01,
@@ -1330,25 +2325,29 @@
    "seed": 0,
    "first_detect": [
     7.9788092930969015,
-    7.588348470226805,
-    8.04284926299107
+    9.588348470226805,
+    7.270007793792729
    ],
    "full_detect": [
-    8.148300397670525,
-    7.885076627590934,
-    8.343847616972369
+    8.24088865632406,
+    9.767025227388018,
+    7.53459810954098
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.4709375,
-   "bytes_per_node_sec": 72.25583333333333,
+   "packets_per_node_sec": 2.26375,
+   "bytes_per_node_sec": 59.13,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.198
+   "wall_s": 0.188
   },
   {
    "loss": 0.01,
@@ -1363,25 +2362,29 @@
    "seed": 1,
    "first_detect": [
     7.496581252064459,
-    7.311836063433674,
-    7.855230138713296
+    7.4629560325406885,
+    8.254874306975239
    ],
    "full_detect": [
-    7.768792212309037,
-    7.556083044165689,
-    8.068166927281595
+    7.853003038870284,
+    7.772016766047443,
+    8.702306168507562
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.5532291666666667,
-   "bytes_per_node_sec": 77.90416666666667,
+   "packets_per_node_sec": 2.2448958333333335,
+   "bytes_per_node_sec": 58.6775,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.189
+   "wall_s": 0.176
   },
   {
    "loss": 0.01,
@@ -1396,25 +2399,103 @@
    "seed": 2,
    "first_detect": [
     7.256417776897251,
-    7.135250679643889,
-    7.336660909912126
+    8.254695184430915,
+    7.389125980501689
    ],
    "full_detect": [
-    7.462767955851206,
-    7.341971831576586,
-    7.549286614206636
+    7.477296841876026,
+    8.477998202600133,
+    7.66030677972816
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.555625,
-   "bytes_per_node_sec": 77.37166666666667,
+   "packets_per_node_sec": 2.258020833333333,
+   "bytes_per_node_sec": 58.9925,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.177
+   "wall_s": 0.179
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 32,
+   "seed": 3,
+   "first_detect": [
+    7.619256843070374,
+    7.149755152656809,
+    7.549464944176805
+   ],
+   "full_detect": [
+    7.804272053376366,
+    7.457978331524231,
+    7.813558564860614
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.2207291666666666,
+   "bytes_per_node_sec": 58.0975,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.185
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 32,
+   "seed": 4,
+   "first_detect": [
+    7.660347272629167,
+    7.281021483653575,
+    8.52840768601132
+   ],
+   "full_detect": [
+    7.856873485677681,
+    7.503850427406263,
+    8.71160982701602
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.2760416666666665,
+   "bytes_per_node_sec": 59.425,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.179
   },
   {
    "loss": 0.01,
@@ -1429,25 +2510,29 @@
    "seed": 0,
    "first_detect": [
     9.247305772660667,
-    6.977725022735058,
-    8.04284926299107
+    7.224455267052548,
+    7.042849262991069
    ],
    "full_detect": [
-    9.616990594622663,
-    7.251385770650103,
-    8.297580126415738
+    9.566685103691384,
+    7.547511940547025,
+    7.2751585175930416
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.529166666666667,
-   "bytes_per_node_sec": 75.51333333333334,
+   "packets_per_node_sec": 2.367395833333333,
+   "bytes_per_node_sec": 65.69083333333333,
    "refutes": 0,
-   "max_lhm": 0,
-   "wall_s": 0.204
+   "max_lhm": 1,
+   "wall_s": 0.196
   },
   {
    "loss": 0.01,
@@ -1462,25 +2547,29 @@
    "seed": 1,
    "first_detect": [
     7.496581252064459,
-    7.311836063433674,
-    8.429655331669068
+    7.519541817086548,
+    7.426145839319531
    ],
    "full_detect": [
-    7.716371658558302,
-    7.563943859619741,
-    8.6140979163483
+    7.733222848535618,
+    7.817002512215566,
+    7.656688211150481
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.5203125,
-   "bytes_per_node_sec": 75.6675,
+   "packets_per_node_sec": 2.370625,
+   "bytes_per_node_sec": 66.535,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 0.206
+   "wall_s": 0.178
   },
   {
    "loss": 0.01,
@@ -1494,26 +2583,30 @@
    "n": 32,
    "seed": 2,
    "first_detect": [
-    7.256417776897251,
-    7.135250679643889,
-    7.492620154650638
+    7.319167499418455,
+    8.524736302157663,
+    8.414514735233297
    ],
    "full_detect": [
-    7.54201866548415,
-    7.333108694604903,
-    7.766261042721737
+    7.54261385227062,
+    8.750485681099946,
+    8.647564333222022
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.5117708333333333,
-   "bytes_per_node_sec": 74.27916666666667,
+   "packets_per_node_sec": 2.37,
+   "bytes_per_node_sec": 65.46,
    "refutes": 0,
-   "max_lhm": 2,
-   "wall_s": 0.197
+   "max_lhm": 1,
+   "wall_s": 0.212
   },
   {
    "loss": 0.01,
@@ -1523,7 +2616,81 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "lifeguard",
+   "n": 32,
+   "seed": 3,
+   "first_detect": [
+    7.619256843070374,
+    8.253213119882247,
+    8.531750326242587
+   ],
+   "full_detect": [
+    7.8973369401157925,
+    8.454436979717372,
+    8.860724844319947
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.3485416666666667,
+   "bytes_per_node_sec": 65.44833333333334,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 0.188
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 32,
+   "seed": 4,
+   "first_detect": [
+    7.660347272629167,
+    7.281021483653575,
+    8.831641383884232
+   ],
+   "full_detect": [
+    7.94980108412517,
+    7.533328240834294,
+    9.10924531637977
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.3746875,
+   "bytes_per_node_sec": 65.2425,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.184
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
    "n": 16,
    "seed": 0,
    "first_detect": [
@@ -1537,8 +2704,12 @@
     5.323832764833156
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -1546,7 +2717,7 @@
    "bytes_per_node_sec": 322.875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.094
+   "wall_s": 0.115
   },
   {
    "loss": 0.01,
@@ -1556,7 +2727,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 16,
    "seed": 1,
    "first_detect": [
@@ -1570,8 +2741,12 @@
     5.274744935788306
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -1579,7 +2754,7 @@
    "bytes_per_node_sec": 322.875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.105
+   "wall_s": 0.109
   },
   {
    "loss": 0.01,
@@ -1589,7 +2764,7 @@
    "duration": 300.0,
    "warmup": 30.0,
    "exp": "scaling",
-   "variant": "heartbeat",
+   "variant": "heartbeat-5s",
    "n": 16,
    "seed": 2,
    "first_detect": [
@@ -1603,8 +2778,12 @@
     5.925975284801609
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
@@ -1612,7 +2791,81 @@
    "bytes_per_node_sec": 322.875,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.097
+   "wall_s": 0.107
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 16,
+   "seed": 3,
+   "first_detect": [
+    4.708928307603287,
+    4.103375057688055,
+    3.2877663445451617
+   ],
+   "full_detect": [
+    5.64097992529814,
+    5.031329317935587,
+    5.123982256687782
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 13.453125,
+   "bytes_per_node_sec": 322.875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.104
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "heartbeat-5s",
+   "n": 16,
+   "seed": 4,
+   "first_detect": [
+    4.842021170978455,
+    4.111472770074641,
+    4.485749656237658
+   ],
+   "full_detect": [
+    5.639747359349542,
+    5.007352931847834,
+    5.363362775480141
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 13.453125,
+   "bytes_per_node_sec": 322.875,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.102
   },
   {
    "loss": 0.01,
@@ -1627,25 +2880,29 @@
    "seed": 0,
    "first_detect": [
     6.609820014385363,
-    5.940413125960163,
-    5.8112180020939945
+    6.942329663314609,
+    5.822476769804837
    ],
    "full_detect": [
-    6.778653626429602,
-    6.139107805784789,
-    5.980035401451886
+    6.848314407498691,
+    7.1296581732338495,
+    5.976817367346712
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.34875,
-   "bytes_per_node_sec": 69.03666666666666,
+   "packets_per_node_sec": 2.1191666666666666,
+   "bytes_per_node_sec": 55.34,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.06
+   "wall_s": 0.068
   },
   {
    "loss": 0.01,
@@ -1660,25 +2917,29 @@
    "seed": 1,
    "first_detect": [
     7.348402799265614,
-    6.220244098502235,
-    5.930901430809541
+    6.631367460927606,
+    8.928073185280027
    ],
    "full_detect": [
-    7.50720239397107,
-    6.421806814895774,
-    6.141975740267668
+    7.526747696108117,
+    6.763909953515935,
+    9.119622704429844
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.3475,
-   "bytes_per_node_sec": 69.56,
+   "packets_per_node_sec": 2.11375,
+   "bytes_per_node_sec": 55.21,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.077
+   "wall_s": 0.067
   },
   {
    "loss": 0.01,
@@ -1693,25 +2954,103 @@
    "seed": 2,
    "first_detect": [
     7.69321862247844,
-    8.630340321024335,
-    6.294636107780747
+    6.630340321024335,
+    6.812072026685797
    ],
    "full_detect": [
     7.843851230627308,
-    8.744596861469063,
-    6.452007229367922
+    6.873646707001143,
+    6.993386266678499
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.41375,
-   "bytes_per_node_sec": 73.49,
+   "packets_per_node_sec": 2.1202083333333333,
+   "bytes_per_node_sec": 55.365,
    "refutes": 0,
    "max_lhm": 0,
-   "wall_s": 0.079
+   "wall_s": 0.064
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 16,
+   "seed": 3,
+   "first_detect": [
+    5.940462187311496,
+    8.100110395337424,
+    6.392348948406635
+   ],
+   "full_detect": [
+    6.103088879639699,
+    8.330082785665837,
+    6.606498862285207
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.0952083333333333,
+   "bytes_per_node_sec": 54.765,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.07
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "swim",
+   "n": 16,
+   "seed": 4,
+   "first_detect": [
+    5.823832862471519,
+    6.711717968070559,
+    6.224259502062495
+   ],
+   "full_detect": [
+    6.029528957541643,
+    6.952359028395961,
+    6.472686587689452
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.1510416666666665,
+   "bytes_per_node_sec": 56.105,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.075
   },
   {
    "loss": 0.01,
@@ -1726,25 +3065,29 @@
    "seed": 0,
    "first_detect": [
     7.4393816255134055,
-    6.931070895603767,
-    5.8112180020939945
+    6.160208626602696,
+    5.82056023245039
    ],
    "full_detect": [
-    7.60593606627701,
-    7.146097705865117,
-    6.035790231009031
+    7.599510435383408,
+    6.296466683568411,
+    6.121630070940341
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.3495833333333334,
-   "bytes_per_node_sec": 68.50333333333333,
+   "packets_per_node_sec": 2.24,
+   "bytes_per_node_sec": 62.25333333333333,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 0.073
+   "wall_s": 0.072
   },
   {
    "loss": 0.01,
@@ -1760,24 +3103,28 @@
    "first_detect": [
     7.348402799265614,
     5.949742474924022,
-    6.100391204992462
+    6.359392275964552
    ],
    "full_detect": [
-    7.523153041816073,
-    6.175600972387315,
-    6.306707030532834
+    7.510443786803819,
+    6.099392341314484,
+    6.523827353731008
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.3516666666666666,
-   "bytes_per_node_sec": 69.26666666666667,
+   "packets_per_node_sec": 2.2127083333333335,
+   "bytes_per_node_sec": 60.81166666666667,
    "refutes": 0,
-   "max_lhm": 0,
-   "wall_s": 0.086
+   "max_lhm": 1,
+   "wall_s": 0.072
   },
   {
    "loss": 0.01,
@@ -1792,25 +3139,103 @@
    "seed": 2,
    "first_detect": [
     7.69321862247844,
-    7.581103728077466,
-    5.656576581852306
+    5.93192492019557,
+    5.873760551806782
    ],
    "full_detect": [
-    7.801827592238837,
-    7.712748663859742,
-    5.862954437488355
+    7.822899189414912,
+    6.208339119071439,
+    6.064450875453986
    ],
    "undetected": 0,
+   "already_dead": 0,
    "fp_events_healthy": 0,
    "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
    "fp_episodes_healthy": 0,
    "fp_episodes_slow": 0,
    "suspicions_healthy": 0,
-   "packets_per_node_sec": 2.4120833333333334,
-   "bytes_per_node_sec": 73.37666666666667,
+   "packets_per_node_sec": 2.214375,
+   "bytes_per_node_sec": 60.73833333333334,
    "refutes": 0,
    "max_lhm": 1,
-   "wall_s": 0.079
+   "wall_s": 0.074
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 16,
+   "seed": 3,
+   "first_detect": [
+    5.940462187311496,
+    7.207791430746909,
+    7.392348948406635
+   ],
+   "full_detect": [
+    6.100145529271259,
+    7.402732284613194,
+    7.572178602398765
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.176041666666667,
+   "bytes_per_node_sec": 60.038333333333334,
+   "refutes": 0,
+   "max_lhm": 1,
+   "wall_s": 0.066
+  },
+  {
+   "loss": 0.01,
+   "slow": 0,
+   "delay": 0.0,
+   "crashes": 3,
+   "duration": 300.0,
+   "warmup": 30.0,
+   "exp": "scaling",
+   "variant": "lifeguard",
+   "n": 16,
+   "seed": 4,
+   "first_detect": [
+    6.4309300442609185,
+    5.815837806297367,
+    7.198962256350171
+   ],
+   "full_detect": [
+    6.623601983657238,
+    5.955265178359497,
+    7.533985912476197
+   ],
+   "undetected": 0,
+   "already_dead": 0,
+   "fp_events_healthy": 0,
+   "fp_events_slow": 0,
+   "fp_events_at_healthy": 0,
+   "fp_events_missed_refute": 0,
+   "stale_views": 0,
+   "fp_episodes_healthy": 0,
+   "fp_episodes_slow": 0,
+   "suspicions_healthy": 0,
+   "packets_per_node_sec": 2.29,
+   "bytes_per_node_sec": 63.56666666666667,
+   "refutes": 0,
+   "max_lhm": 0,
+   "wall_s": 0.067
   }
  ]
 }

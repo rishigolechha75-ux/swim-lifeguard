@@ -5,7 +5,7 @@ from swimlab.baseline import HeartbeatConfig
 from swimlab.config import Config
 from swimlab.messages import State
 from swimlab.metrics import analyze, build_cluster
-from swimlab.sim import NetConfig
+from swimlab.sim import NetConfig, Observation
 
 
 def test_no_false_positives_on_healthy_network():
@@ -97,7 +97,6 @@ def test_lifeguard_cuts_false_positives_from_slow_nodes():
 
 
 def _obs(t, observer, kind, member):
-    from swimlab.sim import Observation
     return Observation(t, observer, kind, member)
 
 
@@ -115,7 +114,9 @@ def test_metrics_on_a_hand_written_history():
         _obs(15.0, b, State.DEAD, d),
         _obs(16.0, c, State.DEAD, d),
     ]
+    sim.observations[0] = Observation(2.0, a, State.DEAD, c, refuted=True)
     m = analyze(sim, 0, 30, slow=[b])
+    assert m.fp_events_missed_refute == 1
     assert m.fp_episodes_healthy == 2 and m.fp_events_healthy == 3
     assert m.fp_events_at_healthy == 2  # b is slow
     assert m.first_detect == [5.0] and m.full_detect == [6.0]

@@ -41,6 +41,7 @@ class Observation:
     observer: str
     kind: State
     member: str
+    refuted: bool = False  # the member had already issued a newer incarnation
 
 
 @dataclass
@@ -128,7 +129,10 @@ class Simulator:
             elif isinstance(a, SetTimer):
                 self._push(self.now + a.delay, name, "timer", a.token)
             elif isinstance(a, Notify):
-                self.observations.append(Observation(self.now, name, a.kind, a.member))
+                subject = self.nodes.get(a.member)
+                refuted = getattr(subject, "incarnation", 0) > a.incarnation
+                self.observations.append(
+                    Observation(self.now, name, a.kind, a.member, refuted))
 
     def start(self) -> None:
         for name in sorted(self.nodes):
