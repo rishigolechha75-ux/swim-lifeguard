@@ -228,3 +228,75 @@ def test_single_member_cluster_is_quiet():
     n = mk("a", ["a"])
     acts = n.on_timer(0.0, ("tick",))
     assert sends(acts) == []
+
+
+def suspect(member, source):
+    return Packet(Kind.GOSSIP, source, updates=[Update(State.SUSPECT, member, 0, source)])
+
+
+def test_confirmations_are_capped_at_k():
+    cfg = Config.lifeguard()
+    n = mk("m0", [f"m{i}" for i in range(20)], cfg=cfg)
+    n.on_message(0.0, suspect("m1", "m2"))
+    for i in range(cfg.expected_confirmations):
+        assert timers(n.on_message(0.1, suspect("m1", f"m{3 + i}")))
+    n._broadcasts.clear()
+    assert n.on_message(0.2, suspect("m1", "m9")) == []
+    assert n._broadcasts == {}  # not gossiped any further
+
+
+def test_plain_swim_does_not_regossip_repeated_suspicion():
+    n = mk("m0", [f"m{i}" for i in range(20)])
+    n.on_message(0.0, suspect("m1", "m2"))
+    n._broadcasts.clear()
+    assert n.on_message(0.1, suspect("m1", "m3")) == []
+    assert n._broadcasts == {}
+
+
+def test_relay_forwards_ack_that_arrives_after_the_nack():
+    relay = mk("b", cfg=Config.lifeguard())
+    acts = relay.on_message(0.0, Packet(Kind.PING_REQ, "a", seq=7, target="c"))
+    seq = sends(acts)[0].packet.seq
+    assert sends(relay.on_timer(0.4, ("relay_timeout", seq)))[0].packet.kind == Kind.NACK
+    late = sends(relay.on_message(0.45, Packet(Kind.ACK, "c", seq=seq)))
+    assert [(s.dst, s.packet.kind, s.packet.seq) for s in late] == [("a", Kind.ACK, 7)]
+    relay.on_timer(0.5, ("relay_expire", seq))
+    assert relay._relays == {}
+
+
+def test_push_pull_dead_claim_only_raises_suspicion():
+    n = mk()
+    acts = n.on_message(0.0, Packet(Kind.PUSH_PULL, "b", updates=[Update(State.DEAD, "c", 0, "b")]))
+    assert n.members["c"].state == State.SUSPECT
+    reply = sends(acts)
+    assert reply and all(s.dst == "b" and s.packet.kind == Kind.STATE for s in reply)
+    # a STATE packet is merged without a further reply, so exchanges cannot loop
+    assert sends(n.on_message(0.1, Packet(Kind.STATE, "b", updates=[]))) == []
+
+
+def test_push_pull_repairs_a_stale_dead_view():
+    n = mk()
+    n.on_message(0.0, Packet(Kind.GOSSIP, "b", updates=[Update(State.DEAD, "c", 0, "b")]))
+    n.on_message(1.0, Packet(Kind.STATE, "d", updates=[Update(State.ALIVE, "c", 1, "d")]))
+    assert n.members["c"].state == State.ALIVE
+
+
+def test_join_reply_tells_a_restarted_node_it_was_declared_dead():
+    seed = mk()
+    seed.on_message(0.0, Packet(Kind.GOSSIP, "b", updates=[Update(State.DEAD, "c", 4, "b")]))
+    back = mk("c", ["c"])
+    reply = sends(seed.on_message(9.0, Packet(Kind.JOIN, "c", updates=[back.join_update()])))
+    for s in reply:
+        back.on_message(9.1, s.packet)
+    assert back.incarnation == 5
+    seed.on_message(9.2, Packet(Kind.GOSSIP, "c", updates=[back.join_update()]))
+    assert seed.members["c"].state == State.ALIVE
+
+
+def test_stale_alive_claim_does_not_change_address():
+    n = mk()
+    up = lambda inc, port: Packet(Kind.GOSSIP, "b", updates=[
+        Update(State.ALIVE, "c", inc, "c", ("127.0.0.1", port))])
+    n.on_message(0.0, up(2, 7002))
+    n.on_message(0.1, up(1, 7001))
+    assert n.members["c"].addr == ("127.0.0.1", 7002)

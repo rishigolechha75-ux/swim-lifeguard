@@ -38,6 +38,10 @@ Lifeguard adds:
   so the member can refute immediately.
 * **Nacks**: relays answer ping-req with a nack when the target is silent, which
   lets the requester tell "target is down" apart from "I am not hearing anyone".
+
+Optionally (``push_pull_interval > 0``) nodes also exchange their full state with
+a random member now and then. Gossip only reaches everyone with high probability;
+this anti-entropy pass repairs the views of members that missed an update.
 """
 from __future__ import annotations
 
@@ -81,6 +85,7 @@ class _Relay:
     req_seq: int
     target: str
     done: bool = False
+    nacked: bool = False
 
 
 @dataclass
@@ -98,6 +103,9 @@ class NodeStats:
     packets_sent: int = 0
     bytes_sent: int = 0
     max_lhm: int = 0
+
+
+STATE_CHUNK = 16  # claims per full-state packet, keeps the JSON encoding under one MTU
 
 
 class SwimNode:
@@ -199,20 +207,40 @@ class SwimNode:
         acts: list = [SetTimer(self.rng.uniform(0, self.cfg.probe_interval), ("tick",))]
         if self.cfg.gossip_interval > 0:
             acts.append(SetTimer(self.rng.uniform(0, self.cfg.gossip_interval), ("gossip",)))
+        if self.cfg.push_pull_interval > 0:
+            acts.append(SetTimer(self.rng.uniform(0, self.cfg.push_pull_interval), ("push_pull",)))
         return acts
 
     def join_update(self) -> Update:
         """An ``alive`` claim about ourselves, used to announce a join."""
         return Update(State.ALIVE, self.name, self.incarnation, self.name, self.addr)
 
-    def full_state(self) -> List[Update]:
-        """Alive/suspect claims for every live member, ourselves included (join reply)."""
+    def full_state(self, for_join: bool = False) -> List[Update]:
+        """One claim per known member, ourselves included.
+
+        In a join reply suspects are sent as alive, because a newcomer ignores
+        suspicions about members it has never heard of. Dead members are kept so
+        that a restarted node learns it was declared dead and can refute it.
+        """
         out = [self.join_update()]
         for m in self.members.values():
-            if m.state != State.DEAD:
-                # sent as alive: a newcomer ignores suspicions about unknown members
-                out.append(Update(State.ALIVE, m.name, m.incarnation, self.name, m.addr))
+            state = m.state
+            if for_join and state == State.SUSPECT:
+                state = State.ALIVE
+            out.append(Update(state, m.name, m.incarnation, self.name, m.addr))
         return out
+
+    def _send_state(self, dst: str, first: Kind, for_join: bool = False) -> list:
+        """Send the full state in chunks; only the first packet has kind ``first``."""
+        claims = self.full_state(for_join)
+        acts = []
+        for i in range(0, len(claims), STATE_CHUNK):
+            pkt = Packet(first if i == 0 else Kind.STATE, self.name,
+                         updates=claims[i:i + STATE_CHUNK])
+            self.stats.packets_sent += 1
+            self.stats.bytes_sent += pkt.size_bytes()
+            acts.append(Send(dst, pkt))
+        return acts
 
     def announce(self) -> None:
         """Queue our own alive message (used after joining)."""
@@ -228,6 +256,11 @@ class SwimNode:
             return self._on_probe_timeout(now, token[1])
         if kind == "relay_timeout":
             return self._on_relay_timeout(now, token[1])
+        if kind == "relay_expire":
+            self._relays.pop(token[1], None)
+            return []
+        if kind == "push_pull":
+            return self._on_push_pull(now)
         if kind == "suspect_timeout":
             return self._on_suspect_timeout(now, token[1], token[2])
         if kind == "gossip":
@@ -296,12 +329,19 @@ class SwimNode:
         return [self._send(r, Packet(Kind.PING_REQ, self.name, seq, p.target)) for r in relays]
 
     def _on_relay_timeout(self, now: float, seq: int) -> list:
-        r = self._relays.pop(seq, None)
-        if r is None or r.done:
+        """Nack a silent target, but keep the relay open: a late ack is still forwarded."""
+        r = self._relays.get(seq)
+        if r is None or r.done or not self.cfg.nacks:
             return []
-        if self.cfg.nacks:
-            return [self._send(r.requester, Packet(Kind.NACK, self.name, r.req_seq, r.target))]
-        return []
+        r.nacked = True
+        return [self._send(r.requester, Packet(Kind.NACK, self.name, r.req_seq, r.target))]
+
+    def _on_push_pull(self, now: float) -> list:
+        acts: list = [SetTimer(self.cfg.push_pull_interval, ("push_pull",))]
+        pool = self.live_members()
+        if pool:
+            acts += self._send_state(self.rng.choice(pool), Kind.PUSH_PULL)
+        return acts
 
     def _on_gossip(self, now: float) -> list:
         acts: list = [SetTimer(self.cfg.gossip_interval, ("gossip",))]
@@ -320,7 +360,12 @@ class SwimNode:
 
     def on_message(self, now: float, pkt: Packet) -> list:
         acts: list = []
+        merging = pkt.kind in (Kind.PUSH_PULL, Kind.STATE)
         for u in pkt.updates:
+            if merging and u.state == State.DEAD and u.member != self.name:
+                # Someone's stored "dead" may be stale: only suspect the member, so
+                # that it gets the chance to refute (memberlist does the same).
+                u = Update(State.SUSPECT, u.member, u.incarnation, self.name)
             acts += self._apply(now, u)
         if pkt.kind == Kind.PING:
             acts.append(self._send(pkt.sender, Packet(Kind.ACK, self.name, pkt.seq, self.name)))
@@ -332,8 +377,11 @@ class SwimNode:
             acts.append(self._send(pkt.target, Packet(Kind.PING, self.name, seq, pkt.target)))
             acts.append(SetTimer(self.cfg.probe_timeout * self.cfg.nack_fraction,
                                  ("relay_timeout", seq)))
+            acts.append(SetTimer(self.cfg.probe_timeout, ("relay_expire", seq)))
         elif pkt.kind == Kind.JOIN:
-            acts.append(Send(pkt.sender, Packet(Kind.GOSSIP, self.name, updates=self.full_state())))
+            acts += self._send_state(pkt.sender, Kind.GOSSIP, for_join=True)
+        elif pkt.kind == Kind.PUSH_PULL:
+            acts += self._send_state(pkt.sender, Kind.STATE)
         elif pkt.kind == Kind.NACK:
             p = self._probe
             if p is not None and p.seq == pkt.seq:
@@ -372,7 +420,7 @@ class SwimNode:
         s.generation = self._gen
         n = self.num_members()
         conf = len(s.confirmers) - 1  # the originator does not count as a confirmation
-        if self.cfg.dynamic_suspicion and n - 2 < max(self.cfg.suspicion_mult - 2, 1):
+        if self.cfg.dynamic_suspicion and n - 2 < self.cfg.expected_confirmations:
             timeout = self.cfg.suspicion_min(n)
         else:
             timeout = suspicion_timeout(self.cfg, n, conf)
@@ -403,10 +451,10 @@ class SwimNode:
                 self.members[u.member] = m
                 self._queue(u)
                 return [Notify(State.ALIVE, u.member, u.incarnation)]
-            if u.addr is not None:
-                m.addr = u.addr
             if u.incarnation <= m.incarnation:
                 return []
+            if u.addr is not None:
+                m.addr = u.addr
             self._suspicions.pop(u.member, None)
             self._queue(u)
             return self._set_state(now, m, State.ALIVE, u.incarnation)
@@ -418,12 +466,16 @@ class SwimNode:
 
         if u.state == State.SUSPECT:
             if m.state == State.SUSPECT and u.incarnation == m.incarnation:
+                if not self.cfg.dynamic_suspicion:
+                    return []  # plain SWIM: a repeated suspicion carries no news
                 s = self._suspicions.get(u.member)
                 if s is None or u.source in s.confirmers:
                     return []
+                if len(s.confirmers) > self.cfg.expected_confirmations:
+                    return []  # timeout already at its minimum, do not flood gossip
                 s.confirmers.add(u.source)
-                self._queue(u)  # re-gossip confirmations from new sources
-                return self._arm_suspicion(now, u.member) if self.cfg.dynamic_suspicion else []
+                self._queue(u)  # re-gossip the first K independent confirmations
+                return self._arm_suspicion(now, u.member)
             acts = self._set_state(now, m, State.SUSPECT, u.incarnation)
             self._suspicions[u.member] = _Suspicion(now, u.incarnation, {u.source}, 0)
             self._queue(u)

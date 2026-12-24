@@ -44,6 +44,8 @@ class Kind(str, Enum):
     GOSSIP = "gossip"
     HEARTBEAT = "heartbeat"  # used only by the all-to-all baseline
     JOIN = "join"            # newcomer asks a seed for the full member list
+    PUSH_PULL = "push_pull"  # my full state; please merge it and send yours back
+    STATE = "state"          # (part of) a full state, merge only
 
 
 @dataclass

@@ -31,6 +31,9 @@ class Config:
     buddy: bool = False                # piggyback suspicion to the suspect itself
     nacks: bool = False                # relays send nacks (feeds LHM)
 
+    # Anti-entropy: full state exchange with a random member (0 disables it)
+    push_pull_interval: float = 0.0
+
     @classmethod
     def swim(cls, **kw) -> "Config":
         """Plain SWIM with suspicion (no Lifeguard)."""
@@ -55,6 +58,11 @@ class Config:
     def suspicion_max(self, n: int) -> float:
         return self.suspicion_max_mult * self.suspicion_min(n)
 
+    @property
+    def expected_confirmations(self) -> int:
+        """Lifeguard's K: independent confirmations that bring the timeout to its minimum."""
+        return max(self.suspicion_mult - 2, 1)
+
     def retransmit_limit(self, n: int) -> int:
         return self.retransmit_mult * int(math.ceil(math.log10(n + 1)))
 
@@ -71,6 +79,6 @@ def suspicion_timeout(cfg: Config, n: int, confirmations: int) -> float:
     if not cfg.dynamic_suspicion:
         return lo
     hi = cfg.suspicion_max(n)
-    k = max(cfg.suspicion_mult - 2, 1)
+    k = cfg.expected_confirmations
     frac = math.log(confirmations + 1.0) / math.log(k + 1.0)
     return max(lo, hi - (hi - lo) * frac)
