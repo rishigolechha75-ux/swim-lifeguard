@@ -74,3 +74,78 @@ def test_cli_sim_runs(capsys):
     assert main(["sim", "--nodes", "16", "--duration", "60", "--slow", "1", "--crash", "1"]) == 0
     out = capsys.readouterr().out
     assert "first_detect" in out
+
+
+async def _wait(cond, timeout=15.0):
+    t0 = time.monotonic()
+    while time.monotonic() - t0 < timeout:
+        if cond():
+            return True
+        await asyncio.sleep(0.05)
+    return False
+
+
+async def _restart_on_new_port():
+    cfg = _cfg("lifeguard", fast=True)
+    agents = [UdpAgent(f"u{i}", config=cfg, seed=i) for i in range(4)]
+    await agents[0].start()
+    for a in agents[1:]:
+        await a.start(seeds=[agents[0].addr])
+    back = None
+    try:
+        assert await _wait(lambda: all(len(a.view()) == 4 for a in agents))
+        old = agents.pop()
+        old.stop()
+        assert await _wait(lambda: all(a.view()["u3"][0] == "dead" for a in agents))
+        back = UdpAgent("u3", config=cfg, seed=33)  # incarnation 0, new port
+        await back.start(seeds=[agents[0].addr])
+        assert back.port != old.port
+        assert await _wait(lambda: all(a.view()["u3"][0] == "alive" for a in agents))
+        assert await _wait(lambda: all(a.node.members["u3"].addr == back.addr for a in agents))
+        assert back.node.incarnation >= 1
+    finally:
+        for a in agents + ([back] if back else []):
+            a.stop()
+
+
+def test_restarted_member_rejoins():
+    asyncio.run(_restart_on_new_port())
+
+
+async def _join_before_seed_exists():
+    cfg = _cfg("lifeguard", fast=True)
+    seed = UdpAgent("seed", config=cfg, seed=0)
+    await seed.start()
+    addr = seed.addr
+    seed.stop()  # port is free again: the first join packets go nowhere
+    early = UdpAgent("early", config=cfg, seed=1)
+    early.join_retry = 0.1
+    await early.start(seeds=[addr])
+    await asyncio.sleep(0.25)
+    seed = UdpAgent("seed", port=addr[1], config=cfg, seed=0)
+    await seed.start()
+    try:
+        assert await _wait(lambda: len(early.view()) == 2 and len(seed.view()) == 2)
+    finally:
+        early.stop()
+        seed.stop()
+
+
+def test_join_is_retried():
+    asyncio.run(_join_before_seed_exists())
+
+
+def test_full_state_packets_fit_one_datagram():
+    import random
+
+    from swimlab.config import Config
+    from swimlab.node import SwimNode
+    names = [f"node-{i:04d}" for i in range(200)]
+    n = SwimNode(names[0], Config.lifeguard(), random.Random(0), names, ("192.168.100.100", 17946))
+    for m in n.members.values():
+        m.addr = ("192.168.100.200", 17946)
+        m.incarnation = 1000
+    sends = n._send_state("x", Kind.PUSH_PULL)
+    assert sum(len(s.packet.updates) for s in sends) == 200
+    assert [s.packet.kind for s in sends][:2] == [Kind.PUSH_PULL, Kind.STATE]
+    assert max(len(codec.encode(s.packet)) for s in sends) <= codec.MAX_DATAGRAM

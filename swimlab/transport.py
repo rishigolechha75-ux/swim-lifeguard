@@ -43,7 +43,7 @@ class UdpAgent:
         self.name = name
         self.host = host
         self.port = port
-        self.config = config or Config.lifeguard()
+        self.config = config or Config.lifeguard(push_pull_interval=30.0)
         self.rng = random.Random(seed)
         self.on_event = on_event
         self.node: Optional[SwimNode] = None
@@ -53,6 +53,7 @@ class UdpAgent:
         self._loop: Optional[asyncio.AbstractEventLoop] = None
         self._handles: List[asyncio.TimerHandle] = []
         self.decode_errors = 0
+        self.join_retry = 0.5
 
     @property
     def addr(self) -> Addr:
@@ -66,9 +67,17 @@ class UdpAgent:
         self.port = self._transport.get_extra_info("sockname")[1]
         self.node = SwimNode(self.name, self.config, self.rng, [self.name], self.addr)
         self._run(self.node.start(self._loop.time()))
-        for seed in seeds or []:
-            pkt = Packet(Kind.JOIN, self.name, updates=[self.node.join_update()])
+        if seeds:
+            self._join(list(seeds))
+
+    def _join(self, seeds: List[Addr]) -> None:
+        """Ask every seed for its member list; retry until someone has answered."""
+        if self._transport is None or self.node.members:
+            return
+        pkt = Packet(Kind.JOIN, self.name, updates=[self.node.join_update()])
+        for seed in seeds:
             self._transport.sendto(codec.encode(pkt), seed)
+        self._handles.append(self._loop.call_later(self.join_retry, self._join, seeds))
 
     def stop(self) -> None:
         """Stop abruptly (no leave message): peers must detect the failure."""
@@ -119,8 +128,14 @@ class UdpAgent:
         except codec.DecodeError:
             self.decode_errors += 1
             return
+        # The observed source address wins over gossiped ones: a member that was
+        # restarted on another port must be reachable before its refutation lands.
         self.book[pkt.sender] = addr
-        self._run(self.node.on_message(self._loop.time(), pkt))
+        actions = self.node.on_message(self._loop.time(), pkt)
+        member = self.node.members.get(pkt.sender)
+        if member is not None:
+            member.addr = addr
+        self._run(actions)
 
     def view(self) -> Dict[str, Tuple[str, int]]:
         return self.node.view() if self.node else {}

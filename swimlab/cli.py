@@ -28,8 +28,8 @@ PROTOCOLS = {
 }
 
 
-def _cfg(name: str, fast: bool = False) -> Config:
-    cfg = PROTOCOLS[name]()
+def _cfg(name: str, fast: bool = False, push_pull: float = 0.0) -> Config:
+    cfg = PROTOCOLS[name](push_pull_interval=push_pull)
     if fast:  # 5x faster timers so the demo finishes quickly
         cfg = cfg.with_(probe_interval=0.2, probe_timeout=0.1, gossip_interval=0.05)
     return cfg
@@ -56,7 +56,7 @@ def _print_views(agents: List[UdpAgent], skip=()) -> None:
 
 
 async def _demo(args) -> int:
-    cfg = _cfg(args.protocol, fast=not args.real_time)
+    cfg = _cfg(args.protocol, fast=not args.real_time, push_pull=5.0)
     agents = [UdpAgent(f"node{i}", "127.0.0.1", 0, cfg, seed=i) for i in range(args.nodes)]
     await agents[0].start()
     for a in agents[1:]:
@@ -85,7 +85,7 @@ async def _demo(args) -> int:
 
 
 async def _agent(args) -> int:
-    agent = UdpAgent(args.name, args.host, args.port, _cfg(args.protocol))
+    agent = UdpAgent(args.name, args.host, args.port, _cfg(args.protocol, push_pull=30.0))
     await agent.start(seeds=[_parse_addr(s) for s in args.join])
     print(f"{agent.name} listening on {agent.addr[0]}:{agent.addr[1]}")
     try:
@@ -99,7 +99,7 @@ async def _agent(args) -> int:
 
 def _sim(args) -> int:
     proto = "heartbeat" if args.protocol == "heartbeat" else "swim"
-    cfg = None if proto == "heartbeat" else _cfg(args.protocol)
+    cfg = None if proto == "heartbeat" else _cfg(args.protocol, push_pull=args.push_pull)
     sim = build_cluster(args.nodes, proto, cfg=cfg, hb=HeartbeatConfig(),
                         net=NetConfig(loss=args.loss), seed=args.seed)
     rng = random.Random(args.seed)
@@ -143,6 +143,8 @@ def main(argv=None) -> int:
     s.add_argument("--delay", type=float, default=2.0, help="mean extra inbound delay (s)")
     s.add_argument("--crash", type=int, default=2)
     s.add_argument("--loss", type=float, default=0.01)
+    s.add_argument("--push-pull", type=float, default=0.0,
+                   help="anti-entropy interval in seconds (0 = off)")
     s.add_argument("--duration", type=float, default=300.0)
     s.add_argument("--seed", type=int, default=0)
 
