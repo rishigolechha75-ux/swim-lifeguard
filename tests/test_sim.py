@@ -94,3 +94,66 @@ def test_lifeguard_cuts_false_positives_from_slow_nodes():
             fp += analyze(sim, 20, 150, slow).suspicions_healthy
         totals[label] = fp
     assert totals["lifeguard"] * 10 < totals["swim"]
+
+
+def _obs(t, observer, kind, member):
+    from swimlab.sim import Observation
+    return Observation(t, observer, kind, member)
+
+
+def test_metrics_on_a_hand_written_history():
+    sim = build_cluster(4, "swim", cfg=Config.swim(), seed=0)
+    a, b, c, d = sorted(sim.nodes)
+    sim.crashed = {d: 10.0}
+    sim.now = 30.0
+    sim.observations = [
+        _obs(2.0, a, State.DEAD, c),   # false positive, repaired
+        _obs(3.0, b, State.DEAD, c),   # same episode
+        _obs(4.0, a, State.ALIVE, c),
+        _obs(4.0, b, State.ALIVE, c),
+        _obs(5.0, a, State.DEAD, d),   # wrong at the time, never corrected
+        _obs(15.0, b, State.DEAD, d),
+        _obs(16.0, c, State.DEAD, d),
+    ]
+    m = analyze(sim, 0, 30, slow=[b])
+    assert m.fp_episodes_healthy == 2 and m.fp_events_healthy == 3
+    assert m.fp_events_at_healthy == 2  # b is slow
+    assert m.first_detect == [5.0] and m.full_detect == [6.0]
+    assert m.already_dead == 1 and m.undetected == 0
+
+
+def test_push_pull_heals_views_that_gossip_left_stale():
+    stale = {}
+    for interval in (0.0, 10.0):
+        total = 0
+        for seed in range(3):
+            sim = build_cluster(24, "swim", cfg=Config.swim(push_pull_interval=interval),
+                                seed=seed, net=NetConfig(loss=0.25))
+            sim.at(120.0, lambda s: setattr(s, "net", NetConfig()))  # network recovers
+            sim.run(240)
+            total += analyze(sim, 0, 240).stale_views
+        stale[interval] = total
+    assert stale[0.0] > 0
+    assert stale[10.0] == 0
+
+
+def test_random_fault_schedules_converge_after_faults_stop():
+    """Random short faults, then quiet: every running pair must agree on 'alive'."""
+    for seed in range(12):
+        r = random.Random(seed)
+        cfg = Config.lifeguard(push_pull_interval=10.0)
+        sim = build_cluster(16, "swim", cfg=cfg, seed=seed, net=NetConfig(loss=r.uniform(0, 0.2)))
+        names = sorted(sim.nodes)
+        dead = r.choice(names)
+        sim.crash(dead, r.uniform(5, 60))
+        for x in r.sample(names, 3):
+            sim.pause(x, r.uniform(5, 50), r.uniform(1, 12))
+        group = set(r.sample(names, 5))
+        t = r.uniform(5, 50)
+        sim.set_partition(group, set(names) - group, t, t + r.uniform(1, 6))
+        sim.at(70.0, lambda s: setattr(s, "net", NetConfig()))
+        sim.run(250)
+        for x in sim.alive_names():
+            view = sim.nodes[x].view()
+            assert view[dead][0] == "dead", (seed, x)
+            assert all(view[y][0] == "alive" for y in sim.alive_names()), (seed, x)
