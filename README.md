@@ -1,25 +1,68 @@
 # swim-lifeguard
 
-A failure detector and membership protocol written from scratch in Python: SWIM, the three
-Lifeguard extensions, and push-pull anti-entropy. The same protocol code runs in a
-deterministic fault-injection simulator and over real UDP sockets.
+How does a cluster of machines find out that one of them has died?
 
-Consul, Nomad and Serf all depend on this protocol family to answer one question: which
-machines in the cluster are up? The hard part is not noticing a crash. It is not accusing a
-healthy machine because the accuser itself is overloaded. This project measures how well each
-part of the protocol handles that.
+The easy way is for everyone to message everyone else, every second. That's fine for ten machines. For
+256 it's a lot of traffic. SWIM is the well-known alternative: each machine checks on one other at a
+time, and news travels along with those checks. Consul and Nomad are built on it.
 
-## Results
+SWIM has a weakness. A machine that is merely busy reads its replies late, decides that everyone else
+is dead, and tells the whole cluster. Lifeguard is a set of three fixes for that, from HashiCorp.
 
-All numbers come from [`scripts/run_experiments.py`](scripts/run_experiments.py), are stored in
-[`reports/`](reports), and are simulated: 10 runs of 300 s per cell (5 for scaling), the same
-faults for every variant at a given seed. The tables below are generated from the reports, and
-CI fails if they differ.
+This is both of them, written from scratch in Python, with a simulator to find out how much each fix
+helps. The same protocol code also runs over real UDP.
 
-### Slow nodes: false accusations
+## Try it
 
-64 nodes, of which 4 process every incoming packet late. Cells count incidents in 10 runs where
-a **healthy** node was declared dead (lower is better).
+Python 3.11 or 3.12.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m swimlab demo --nodes 6 --kill 2      # start six real nodes, kill one, watch the rest notice
+```
+
+Then compare the two in the simulator, with 4 of 64 nodes running slow:
+
+```bash
+python -m swimlab sim --nodes 64 --slow 4 --delay 2 --protocol swim
+python -m swimlab sim --nodes 64 --slow 4 --delay 2 --protocol lifeguard
+```
+
+Or start a cluster by hand, one node per terminal:
+
+```bash
+python -m swimlab agent --name a --port 7946
+python -m swimlab agent --name b --port 7947 --join 127.0.0.1:7946
+```
+
+## How it works
+
+Once a second, a node pings the next member on a shuffled list. If there's no answer, it asks three
+others to try, in case only its own connection is bad. If they get nothing either, it announces that
+the member is *suspect*. The suspect has a few seconds to say "I'm here". If it doesn't, it's declared
+dead.
+
+Lifeguard adds:
+
+- **Doubt yourself first.** A node that keeps missing replies assumes the problem is at its own end,
+  and slows its checks by up to 8 times.
+- **Wait for agreement.** One accuser has to wait a long time. The wait gets shorter as others
+  independently agree.
+- **Tell the suspect.** A ping to a suspected node always says that it's suspected, so it can answer
+  straight away.
+
+There's also an optional push-pull, where two random nodes compare their full lists every 30 seconds.
+
+## What the simulator says
+
+Each cell covers 10 runs of 300 simulated seconds (5 runs for the cluster sizes), with every version
+given the same faults.
+
+### Slow machines
+
+64 nodes, 4 of them reading their messages late. How many times was a *healthy* node declared dead?
 
 <!-- table:slow -->
 | Mean extra delay | 0.5 s | 1 s | 2 s | 4 s | 8 s |
@@ -35,20 +78,18 @@ a **healthy** node was declared dead (lower is better).
 
 ![False positives with slow nodes](docs/slow_nodes.png)
 
-- With a 2 s delay, SWIM wrongly kills healthy nodes 175 times and Lifeguard never does.
-- The health multiplier does most of the work up to 4 s. At 8 s it is not enough by itself (78),
-  and adding the other parts brings it down to 7.
-- The buddy system alone changes almost nothing here.
-- Every simulated crash was detected in every variant. At 2 s, the median time to first
-  detection is 8.67 s for Lifeguard and 8.80 s for SWIM.
-- **The simple baseline is more accurate.** All-to-all heartbeats with a 9 s timeout, which
-  detect crashes about as fast (8.40 s), made no mistakes in this test. They pay for that in traffic:
-  61.92 packets per node per second, against 15.33 for Lifeguard at 2 s. (That is itself well
-  above Lifeguard's quiet-cluster load below, because every refutation has to be gossiped.)
+With a 2 second delay, SWIM gets it wrong 175 times and Lifeguard never does. Self-doubt (the health
+multiplier) does nearly all of that. Only at 8 seconds does it need the other parts too. Telling the
+suspect (the buddy system) made almost no difference on its own.
 
-### Scaling: message load
+Real crashes are still noticed as quickly: 8.67 s, against 8.80 s for SWIM.
 
-1% packet loss, 3 crashes per run.
+Look at the last row, though. Plain heartbeats with a 9 second timeout made no mistakes at all. If your
+cluster is small, use those.
+
+### Bigger clusters
+
+This is why you'd bother with SWIM.
 
 <!-- table:scaling -->
 | Cluster | Packets/node/s | Bytes/node/s | First detection, median s | Everyone knows, median s | Crashes detected |
@@ -66,13 +107,12 @@ a **healthy** node was declared dead (lower is better).
 
 ![Scaling](docs/scaling.png)
 
-This is the reason to use SWIM: its load per node stays nearly flat, while heartbeats grow
-linearly. At 256 nodes a heartbeat node sends 253.36 packets per second and a Lifeguard node
-2.56.
+At 256 nodes, each one sends 253 packets a second with heartbeats, and fewer than 3 with SWIM or
+Lifeguard. The price is time: about 12 seconds to notice a crash rather than 4.
 
-### Packet loss
+### Lost packets
 
-Incidents in 10 runs, no slow nodes.
+Healthy nodes declared dead, with no slow machines:
 
 <!-- table:loss -->
 | Packet loss | 0% | 5% | 10% | 20% |
@@ -85,16 +125,14 @@ Incidents in 10 runs, no slow nodes.
 
 ![Packet loss](docs/packet_loss.png)
 
-Lifeguard makes little difference up to 10% loss (58 incidents against 65) and helps clearly
-only at 20% (98 against 921). The remaining errors have one cause. In **every** Lifeguard false
-positive in these reports, the accused node had already refuted the suspicion, but the accuser
-had not received the refutation. Each update is sent 8 times per node at this cluster size, so
-gossip misses a given node with probability of about e^(-8 x (1 - loss)).
+Up to 10% loss, Lifeguard hardly helps. The reports show why: every time it got one wrong, the accused
+node *had* already answered, and the answer never reached the accuser. Each piece of news is sent 8
+times and then forgotten, so now and then somebody misses it.
 
-### Push-pull: repairing what gossip missed
+### Comparing lists
 
-Faults for 180 s, then 120 s of clean network. "Wrong views" are (observer, running node) pairs
-where the observer still believes the node is dead at the end, totalled over 10 runs.
+That is what push-pull is for. Here the network misbehaves for 180 seconds and then has 120 clean
+seconds to recover. "Wrong views left" counts nodes that still think a running node is dead.
 
 <!-- table:push_pull -->
 | Variant | Wrong views left, after 20% loss | Wrong views left, after slow nodes | Incidents, 20% loss | Bytes/node/s, 20% loss |
@@ -107,118 +145,36 @@ where the observer still believes the node is dead at the end, totalled over 10 
 
 ![Push-pull](docs/push_pull.png)
 
-Without anti-entropy some wrong views never heal, because nobody has a reason to repeat old news.
-Exchanging the full state with one random member every 30 s removed all of them.
+Without it some mistakes are never put right, because nobody repeats old news. With it they all were.
 
-## How it works
-
-```
-             every period: pick next member T from a shuffled list
-                                   |
-                              ping T ----ack----> T is alive
-                                   | no ack in 0.5 s
-                     ask 3 others to ping T (ping-req)
-                                   | no ack by end of period
-                                   v
-   ALIVE ----------------------> SUSPECT ----- timeout -----> DEAD
-     ^                              |
-     +--- T hears it, raises its ---+
-          incarnation and gossips "alive"
-```
-
-Membership updates are not broadcast. They ride on the ping and ack packets that are sent
-anyway, plus a few small gossip packets.
-
-| Extension | Idea |
-|---|---|
-| Local health multiplier | A node that keeps missing acks assumes *it* is the problem and slows its own probing by up to 8x |
-| Dynamic suspicion | The timeout starts at 6x the minimum and shrinks as independent members confirm the suspicion |
-| Buddy system | A ping to a suspected node always carries the suspicion, so it can refute at once |
-| Push-pull | Full state exchange with a random member; a remote "dead" only counts as "suspect" |
-
-```
-                     +----------------------------+
-  packets, timers -->|  SwimNode (no I/O, no      |--> Send / SetTimer / Notify
-                     |  clock, injected RNG)      |
-                     +----------------------------+
-                        ^                      ^
-            +-----------+---------+   +--------+------------+
-            | Simulator           |   | UdpAgent            |
-            | virtual clock, loss,|   | asyncio sockets,    |
-            | slow nodes, pauses, |   | JSON datagrams      |
-            | partitions, crashes |   |                     |
-            +---------------------+   +---------------------+
-```
-
-## Setup and use
-
-Python 3.11 or 3.12. The protocol, simulator and UDP agent use only the standard library;
-matplotlib and pytest are for charts and tests.
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-python -m swimlab demo --nodes 6 --kill 2       # real UDP cluster, kills one node
-python -m swimlab sim --nodes 64 --slow 4 --delay 2 --protocol swim
-python -m swimlab sim --nodes 64 --slow 4 --delay 2 --protocol lifeguard
-```
-
-A cluster across terminals:
-
-```bash
-python -m swimlab agent --name a --port 7946
-python -m swimlab agent --name b --port 7947 --join 127.0.0.1:7946
-```
-
-Tests and experiments:
+## Run the tests and experiments
 
 ```bash
 python -m pytest
-python scripts/run_experiments.py            # about 4 minutes on 10 cores; --quick for a smoke test
+python scripts/run_experiments.py      # about 4 minutes on 10 cores, or --quick
 python scripts/make_charts.py
-python scripts/make_tables.py
+python scripts/make_tables.py          # writes the tables above from reports/
 ```
 
-## Project structure
+## What to keep in mind
 
-```
-swimlab/
-  node.py        the protocol: probing, suspicion, gossip, Lifeguard, push-pull
-  config.py      timing parameters and the suspicion timeout formula
-  messages.py    packets, membership updates, actions
-  sim.py         discrete-event simulator with fault injection
-  baseline.py    all-to-all heartbeat detector
-  metrics.py     detection latency, false positives, stale views
-  transport.py   asyncio UDP runtime
-  codec.py       JSON wire format
-  cli.py         demo, agent and sim commands
-scripts/         experiments, charts, README tables
-tests/           protocol, simulator and UDP tests
-reports/         raw and summarised results
-```
+- These are simulations, with one model of a slow machine and one of network delay. They compare the
+  versions with each other. They don't predict what your cluster will do.
+- **Nothing is encrypted or signed.** Anyone who can reach the port can declare a node dead. Keep it on
+  a network you trust.
+- It uses the default settings of HashiCorp's
+  [memberlist](https://github.com/hashicorp/memberlist), but can't talk to it, and the two haven't been
+  compared.
+- If the network splits for long enough, the two halves don't find each other again without a rejoin.
+- Nodes can't leave politely, and dead ones are never forgotten.
+- Byte counts are estimates, not the size of the JSON that is really sent.
 
-[WALKTHROUGH.md](WALKTHROUGH.md) explains the design in detail.
+## Finding your way around
 
-## Limitations
+`swimlab/node.py` is the protocol, and the place to start. It has no sockets and no clock in it, which
+is how the simulator (`sim.py`) and the UDP version (`transport.py`) can share it. `baseline.py` is the
+heartbeat version and `metrics.py` does the counting.
 
-- The results are simulations with one latency model and one kind of slow node. They show how the
-  variants compare under these faults, not what a production cluster would see.
-- The detector follows memberlist's LAN defaults but is not wire-compatible with it, and was not
-  benchmarked against it.
-- Packets are neither authenticated nor encrypted. Anyone who can reach the port can declare a
-  node dead, so run it only on a trusted network.
-- After a partition that outlasts the suspicion timeout, the two halves do not find each other
-  again by themselves; a node has to rejoin. Serf adds a reconnect loop for this.
-- There is no graceful leave message, and dead members are never removed from memory.
-- Byte counts are estimates (24 bytes per packet and 32 per update), not the JSON size.
+[WALKTHROUGH.md](WALKTHROUGH.md) covers the less obvious parts.
 
-## References
-
-- Das, Gupta, Motivala: [SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf), 2002
-- Dadgar, Phillips, Currey: [Lifeguard: Local Health Awareness for More Accurate Failure Detection](https://arxiv.org/abs/1707.00788), 2017
-- [hashicorp/memberlist](https://github.com/hashicorp/memberlist), whose LAN defaults are used here
-
-## License
-
-MIT
+MIT licensed.
